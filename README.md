@@ -1,5 +1,8 @@
 # VOLKYQ4OS v1 — RG353P/V/M Quad-Boot SD1 İmgesi (32GB)
 
+
+https://github.com/Volkybaba/VOLKYQ4OS/raw/main/volky-acilis-10sn-v2.mp4
+
 ## Türkçe
 
 Tek kartta 4 sistem: **dArkOS + AmberELEC + ROCKNIX + Batocera**.
