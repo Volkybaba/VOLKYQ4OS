@@ -93,6 +93,8 @@ Parça sayısı: 6
   Tools değişmez.
 
 ### Volky3DS kullanımı
+
+![Volky3DS menu](volky3ds-menu.png)
 - Tools > Volky3DS. 3DS oyununu (.cia/.3ds/.cci) kit klasörüne koy:
   `ports/volky3ds/` (SD1'de `volky-tools/device-kit/`).
 - `aes_keys.txt` ve `seeddb.bin` kit klasöründe olmalı; imgede ve
@@ -104,6 +106,8 @@ Parça sayısı: 6
 - Log kit klasöründe `volky3ds.log` dosyasındadır.
 
 ### Volkyport kullanımı
+
+![Volkyport ana menu](volkyport-menu.png)
 - Ports altında Volkyport. Oyun listesinde D-pad ile gez, A ile aç,
   oyunu indir/kur, kurulu oyun Ports menüsünden başlatılır.
 - Ana menüde VOLKYQ4OS ekranı: indirme ve destek linkleri QR ile.
