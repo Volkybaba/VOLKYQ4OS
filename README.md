@@ -3,6 +3,8 @@
 
 https://github.com/Volkybaba/VOLKYQ4OS/raw/main/volky-acilis-10sn-v2.mp4
 
+https://github.com/Volkybaba/VOLKYQ4OS/raw/main/volky-tanitim.mp4
+
 ## Türkçe
 
 Tek kartta 4 sistem: **dArkOS + AmberELEC + ROCKNIX + Batocera**.
