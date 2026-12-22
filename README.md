@@ -1,9 +1,11 @@
 # VOLKYQ4OS v1 — RG353P/V/M Quad-Boot SD1 İmgesi (32GB)
 
 
-![VOLKYQ4OS](volkyq4os-menu.png)
+![VOLKYQ4OS ana menu](volkyq4os-ana-menu.png)
 
-![VOLKYQ4OS](volkyq4os-scene.png)
+![VOLKYQ4OS yedek](volkyq4os-yedek.png)
+
+![VOLKYQ4OS SD1 imgesi](volkyq4os-imge.png)
 
 
 
