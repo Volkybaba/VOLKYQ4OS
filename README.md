@@ -136,6 +136,49 @@ Número de partes: 6
 
 ---
 
+## Português (Brasil)
+
+Quatro sistemas em um cartão: **dArkOS + AmberELEC + ROCKNIX +
+Batocera**. A troca de sistema, backup/restauração e criação de
+imagem SD1 estão no menu **VOLKYQ4OS** (em Tools). O Volkyport
+vem instalado no SD1; os jogos vão no cartão SD2.
+
+### Instalação
+1. Baixe todas as partes: `volkyq4os-32gb.img.7z.001`,
+   `.002`, ... Todas na mesma pasta.
+2. Extraia a primeira parte (`.001`) com o 7-Zip.
+   Você obtém `volkyq4os-32gb.img` (exatamente 32.000.000.000 bytes).
+3. Grave o `.img` em um cartão SD de pelo menos 32GB com Rufus ou
+   balenaEtcher. **Todo o conteúdo do cartão será apagado.**
+4. Ao terminar, o Windows pedirá para formatar as partições que não
+   reconhece, uma após a outra. **Cancele todos os avisos.**
+   Aceitar um só apaga aquela partição e o cartão não iniciará.
+5. Coloque o cartão no slot SD1 do RG353P/V/M, deixe o segundo
+   slot vazio na primeira inicialização, conecte o carregador e
+   ligue. **A primeira inicialização é o dArkOS:** aparece uma
+   mensagem de expansão do EASYROMS e a área de jogos cresce até
+   ocupar o resto do cartão. Não desligue nem reinicie até
+   terminar. Para trocar de sistema: Tools > VOLKYQ4OS.
+
+SHA256 (.img): `204db14485db624119cf98dd6dff0a45ff2f94ed8d5dc5798278e2822f78846c`
+Número de partes: 6
+
+### Notas
+- Somente para RG353P/V/M; RG353VS e RG353PS (1GB, só Linux) não
+  são suportados.
+- A imagem não inclui jogos, backups nem arquivos pessoais.
+- Em um cartão maior que 32GB, o espaço extra é adicionado ao
+  EASYROMS na primeira inicialização do dArkOS (cerca de 95GB para
+  jogos em um cartão de 128GB).
+- Versões do sistema: dArkOS v11172026 (17 de novembro de 2026),
+  AmberELEC pre-release (compilação de 7 de dezembro de 2026),
+  ROCKNIX 20261202 (2 de dezembro de 2026), Batocera 44
+  (15 de novembro de 2026).
+- **Não atualize os sistemas.** Atualizações posteriores quebram o
+  quad-boot; por isso estão desativadas.
+
+---
+
 ## 中文
 
 一张卡，四个系统：**dArkOS + AmberELEC + ROCKNIX + Batocera**。
@@ -262,7 +305,7 @@ SHA256 (.img): `204db14485db624119cf98dd6dff0a45ff2f94ed8d5dc5798278e2822f78846c
 
 ---
 
-## Destek / Support / Apoyo / 支持 / サポート / 지원
+## Destek / Support / Apoyo / Suporte / 支持 / サポート / 지원
 - Ko-fi: https://ko-fi.com/volkytolky
 - Buy Me a Coffee: https://buymeacoffee.com/volkybaba
 - Patreon: https://patreon.com/volkytolky
