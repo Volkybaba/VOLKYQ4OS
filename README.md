@@ -157,6 +157,52 @@ Number of parts: 6
 - **Do not update the systems.** Later updates break the
   quad-boot layout; updates are off for this reason.
 
+### VOLKYQ4OS menu
+- Tools > VOLKYQ4OS. Select with the D-pad, **confirm with Start**.
+  The A button does not confirm.
+- The running system cannot be selected in the main menu (shown dimmed);
+  pick another system and press Start to reboot into it.
+- B = Backup, R = Restore, I = SD1 image, X = Exit.
+  Only Exit closes the menu.
+- Confirmation screens open on Cancel/No, so nothing is confirmed by
+  accident. Change with left/right, confirm with Start.
+- Start+Select is the emergency exit: back to EmulationStation if the
+  menu gets stuck.
+- Backup: SD1/SD2/SD3 separately, last backup + free/total space shown.
+  A missing card is dimmed and cannot be selected. Backup will not start
+  with less than 2GB free. The newest backup and the one before it are kept.
+- SD1 image: 32/64/128/256/512GB. The image is written to SD3; without
+  SD3 the sizes cannot be selected. M = Mount USB, U = Unmount USB,
+  F = Format, Z = 7z split. F and the size selection first ask SD or USB:
+  SD = written directly to the card, USB = exFAT + .img copy.
+  The target is only the inserted card/USB; SD1/SD2 are never touched.
+- Programs live on SD1 and are the same in all 4 systems; Tools do not
+  change when the ROM card changes.
+
+### Volky3DS
+![Volky3DS menu](volky3ds-menu.png)
+- Tools > Volky3DS. Put the 3DS game (.cia/.3ds/.cci) in the kit folder:
+  `ports/volky3ds/` (`volky-tools/device-kit/` on SD1).
+- `aes_keys.txt` and `seeddb.bin` must be in the kit folder; they are not
+  in the image or the package, you add them yourself. seeddb:
+  https://github.com/ihaveamac/3DS-rom-tools/raw/master/seeddb/seeddb.bin
+- Pick the game and the target card in the menu, start compiling with
+  Start. Compiling happens on the device and takes a long time; keep the
+  charger plugged in. The result installs to `ports/<Game Name>/` on the
+  chosen card.
+- The log is `volky3ds.log` in the kit folder.
+
+### Volkyport
+![Volkyport main menu](volkyport-menu.png)
+- Volkyport is under Ports. Browse the game list with the D-pad, open
+  with A, download/install the game; installed games start from the
+  Ports menu.
+- The VOLKYQ4OS screen in the main menu: download and support links
+  with QR codes.
+- Options > Update updates the program. Uninstalling removes only the
+  files the install created; your own files are not touched.
+- Games install to the SD2 card; the program lives on SD1.
+
 ---
 
 ## Español
@@ -201,6 +247,54 @@ Número de partes: 6
 - **No actualices los sistemas.** Las actualizaciones posteriores
   rompen el quad-boot; por eso están desactivadas.
 
+### Menú VOLKYQ4OS
+- Tools > VOLKYQ4OS. Se selecciona con el D-pad y **se confirma con Start**.
+  El botón A no confirma.
+- El sistema en uso no se puede seleccionar en el menú principal (se ve
+  atenuado); elige otro sistema y pulsa Start para reiniciar con él.
+- B = Copia de seguridad, R = Restaurar, I = Imagen SD1, X = Salir.
+  Solo Salir cierra el menú.
+- Las pantallas de confirmación se abren en Cancelar/No, para no confirmar
+  por accidente. Cambia con izquierda/derecha, confirma con Start.
+- Start+Select es la salida de emergencia: vuelve a EmulationStation si
+  el menú se queda bloqueado.
+- Copia de seguridad: SD1/SD2/SD3 por separado, se muestra la última copia
+  y el espacio libre/total. Una tarjeta ausente se ve atenuada y no se
+  puede seleccionar. La copia no empieza con menos de 2GB libres.
+  Se guardan la copia más nueva y la anterior.
+- Imagen SD1: 32/64/128/256/512GB. La imagen se escribe en SD3; sin SD3
+  no se pueden seleccionar los tamaños. M = Montar USB, U = Desmontar USB,
+  F = Formatear, Z = Dividir en 7z. F y la selección de tamaño preguntan
+  primero SD o USB: SD = se escribe directamente en la tarjeta,
+  USB = exFAT + copia .img. El destino es solo la tarjeta/USB insertada;
+  SD1/SD2 nunca se tocan.
+- Los programas están en SD1 y son los mismos en los 4 sistemas; Tools no
+  cambia aunque cambie la tarjeta de ROMs.
+
+### Volky3DS
+![Menú Volky3DS](volky3ds-menu.png)
+- Tools > Volky3DS. Pon el juego de 3DS (.cia/.3ds/.cci) en la carpeta kit:
+  `ports/volky3ds/` (`volky-tools/device-kit/` en SD1).
+- `aes_keys.txt` y `seeddb.bin` deben estar en la carpeta kit; no están en
+  la imagen ni en el paquete, los pones tú. seeddb:
+  https://github.com/ihaveamac/3DS-rom-tools/raw/master/seeddb/seeddb.bin
+- Elige el juego y la tarjeta de destino en el menú e inicia la
+  compilación con Start. La compilación se hace en el dispositivo y tarda
+  mucho; mantén el cargador conectado. El resultado se instala en
+  `ports/<Nombre del juego>/` en la tarjeta elegida.
+- El registro está en `volky3ds.log`, en la carpeta kit.
+
+### Volkyport
+![Menú principal de Volkyport](volkyport-menu.png)
+- Volkyport está en Ports. Recorre la lista de juegos con el D-pad, abre
+  con A, descarga/instala el juego; los juegos instalados se inician
+  desde el menú Ports.
+- La pantalla VOLKYQ4OS del menú principal: enlaces de descarga y apoyo
+  con códigos QR.
+- Options > Update actualiza el programa. Desinstalar elimina solo los
+  archivos que creó la instalación; tus archivos no se tocan.
+- Los juegos se instalan en la tarjeta SD2; el programa está en SD1.
+
 ---
 
 ## Português (Brasil)
@@ -244,6 +338,54 @@ Número de partes: 6
 - **Não atualize os sistemas.** Atualizações posteriores quebram o
   quad-boot; por isso estão desativadas.
 
+### Menu VOLKYQ4OS
+- Tools > VOLKYQ4OS. Selecione com o D-pad e **confirme com Start**.
+  O botão A não confirma.
+- O sistema em uso não pode ser selecionado no menu principal (aparece
+  apagado); escolha outro sistema e aperte Start para reiniciar nele.
+- B = Backup, R = Restaurar, I = Imagem SD1, X = Sair.
+  Só Sair fecha o menu.
+- As telas de confirmação abrem em Cancelar/Não, para nada ser confirmado
+  por acidente. Mude com esquerda/direita, confirme com Start.
+- Start+Select é a saída de emergência: volta ao EmulationStation se o
+  menu travar.
+- Backup: SD1/SD2/SD3 separados, mostrando o último backup e o espaço
+  livre/total. Cartão ausente aparece apagado e não pode ser selecionado.
+  O backup não começa com menos de 2GB livres. São mantidos o backup mais
+  novo e o anterior.
+- Imagem SD1: 32/64/128/256/512GB. A imagem é escrita no SD3; sem SD3 os
+  tamanhos não podem ser selecionados. M = Montar USB, U = Desmontar USB,
+  F = Formatar, Z = Dividir em 7z. F e a seleção de tamanho perguntam
+  primeiro SD ou USB: SD = escrito direto no cartão,
+  USB = exFAT + cópia .img. O destino é só o cartão/USB inserido;
+  SD1/SD2 nunca são tocados.
+- Os programas ficam no SD1 e são os mesmos nos 4 sistemas; Tools não
+  muda quando o cartão de ROMs muda.
+
+### Volky3DS
+![Menu Volky3DS](volky3ds-menu.png)
+- Tools > Volky3DS. Coloque o jogo de 3DS (.cia/.3ds/.cci) na pasta kit:
+  `ports/volky3ds/` (`volky-tools/device-kit/` no SD1).
+- `aes_keys.txt` e `seeddb.bin` precisam estar na pasta kit; eles não
+  estão na imagem nem no pacote, você coloca. seeddb:
+  https://github.com/ihaveamac/3DS-rom-tools/raw/master/seeddb/seeddb.bin
+- Escolha o jogo e o cartão de destino no menu e inicie a compilação com
+  Start. A compilação é feita no aparelho e demora bastante; deixe o
+  carregador ligado. O resultado é instalado em `ports/<Nome do jogo>/`
+  no cartão escolhido.
+- O log fica em `volky3ds.log`, na pasta kit.
+
+### Volkyport
+![Menu principal do Volkyport](volkyport-menu.png)
+- O Volkyport fica em Ports. Navegue na lista de jogos com o D-pad, abra
+  com A, baixe/instale o jogo; jogos instalados são iniciados pelo menu
+  Ports.
+- A tela VOLKYQ4OS no menu principal: links de download e apoio com
+  códigos QR.
+- Options > Update atualiza o programa. Desinstalar remove só os arquivos
+  que a instalação criou; seus arquivos não são tocados.
+- Os jogos são instalados no cartão SD2; o programa fica no SD1.
+
 ---
 
 ## 中文
@@ -281,6 +423,43 @@ SHA256 (.img)：`204db14485db624119cf98dd6dff0a45ff2f94ed8d5dc5798278e2822f78846
   （2026 年 11 月 15 日）。
 - **不要更新系统。** 后续更新会破坏四系统启动布局；
   因此更新已关闭。
+
+### VOLKYQ4OS 菜单
+- Tools > VOLKYQ4OS。用方向键选择，**用 Start 确认**。A 键不是确认。
+- 主菜单中正在运行的系统无法选择（显示为灰色）；选择其他系统并按
+  Start，设备会重启进入该系统。
+- B = 备份，R = 恢复，I = SD1 镜像，X = 退出。只有退出能关闭菜单。
+- 确认界面默认停在取消/否上，不会误确认。左右切换，Start 确认。
+- Start+Select 是紧急退出：菜单卡住时返回 EmulationStation。
+- 备份：SD1/SD2/SD3 分开显示，显示上次备份和剩余/总空间。没有卡时
+  显示为灰色，无法选择。剩余空间少于 2GB 时备份不会开始。
+  保留最新和上一次备份。
+- SD1 镜像：32/64/128/256/512GB。镜像写入 SD3；没有 SD3 时无法选择
+  大小。M = 挂载 USB，U = 卸载 USB，F = 格式化，Z = 7z 分卷。
+  F 和大小选择会先问 SD 还是 USB：SD = 直接写入卡，
+  USB = exFAT + .img 副本。目标只是插入的卡/USB，绝不触碰 SD1/SD2。
+- 程序在 SD1 上，4 个系统中相同；更换 ROM 卡时 Tools 不变。
+
+### Volky3DS
+![Volky3DS 菜单](volky3ds-menu.png)
+- Tools > Volky3DS。把 3DS 游戏（.cia/.3ds/.cci）放进 kit 文件夹：
+  `ports/volky3ds/`（SD1 上的 `volky-tools/device-kit/`）。
+- `aes_keys.txt` 和 `seeddb.bin` 必须在 kit 文件夹中；镜像和安装包里
+  没有，需要你自己放。seeddb：
+  https://github.com/ihaveamac/3DS-rom-tools/raw/master/seeddb/seeddb.bin
+- 在菜单中选择游戏和目标卡，用 Start 开始编译。编译在设备上进行，
+  需要很长时间；请插着充电器。结果安装到所选卡的
+  `ports/<游戏名>/` 文件夹。
+- 日志在 kit 文件夹的 `volky3ds.log` 中。
+
+### Volkyport
+![Volkyport 主菜单](volkyport-menu.png)
+- Volkyport 在 Ports 下。用方向键浏览游戏列表，用 A 打开，
+  下载/安装游戏；已安装的游戏从 Ports 菜单启动。
+- 主菜单中的 VOLKYQ4OS 界面：带二维码的下载和支持链接。
+- Options > Update 更新程序。卸载只删除安装创建的文件，
+  不会动你自己的文件。
+- 游戏安装到 SD2 卡；程序在 SD1 上。
 
 ---
 
@@ -328,6 +507,54 @@ SHA256 (.img)：`204db14485db624119cf98dd6dff0a45ff2f94ed8d5dc5798278e2822f78846
 - **システムを更新しないでください。** 後続の更新はクアッドブート
   構成を壊します。そのため更新はオフになっています。
 
+### VOLKYQ4OS メニュー
+- Tools > VOLKYQ4OS。D-padで選択し、**Startで確定**します。
+  Aボタンは確定ではありません。
+- メインメニューでは実行中のシステムは選択できません（薄く表示）。
+  別のシステムを選んでStartを押すと、そのシステムで再起動します。
+- B = バックアップ、R = 復元、I = SD1イメージ、X = 終了。
+  メニューを閉じるのは終了だけです。
+- 確認画面はキャンセル/いいえで開くので、誤って確定しません。
+  左右で切り替え、Startで確定します。
+- Start+Selectは緊急終了：メニューが固まったらEmulationStationに
+  戻ります。
+- バックアップ：SD1/SD2/SD3ごとに、最後のバックアップと空き/全体の
+  容量を表示します。カードがない場合は薄く表示され選択できません。
+  空きが2GB未満だとバックアップは始まりません。
+  最新とその前のバックアップが保持されます。
+- SD1イメージ：32/64/128/256/512GB。イメージはSD3に書き込まれます。
+  SD3がないとサイズは選択できません。M = USBマウント、
+  U = USBアンマウント、F = フォーマット、Z = 7z分割。
+  Fとサイズ選択ではまずSDかUSBかを聞きます：
+  SD = カードに直接書き込み、USB = exFAT + .imgコピー。
+  対象は挿入されたカード/USBだけで、SD1/SD2には触れません。
+- プログラムはSD1にあり、4システムとも同じです。ROMカードを替えても
+  Toolsは変わりません。
+
+### Volky3DS
+![Volky3DS メニュー](volky3ds-menu.png)
+- Tools > Volky3DS。3DSゲーム（.cia/.3ds/.cci）をkitフォルダに入れます：
+  `ports/volky3ds/`（SD1の `volky-tools/device-kit/`）。
+- `aes_keys.txt` と `seeddb.bin` がkitフォルダに必要です。イメージや
+  パッケージには含まれていないので、自分で入れてください。seeddb：
+  https://github.com/ihaveamac/3DS-rom-tools/raw/master/seeddb/seeddb.bin
+- メニューでゲームとインストール先カードを選び、Startでコンパイルを
+  開始します。コンパイルは本体で行われ、長い時間がかかります。
+  充電器をつないでください。結果は選んだカードの
+  `ports/<ゲーム名>/` フォルダにインストールされます。
+- ログはkitフォルダの `volky3ds.log` です。
+
+### Volkyport
+![Volkyport メインメニュー](volkyport-menu.png)
+- VolkyportはPortsの下にあります。D-padでゲーム一覧を見て、Aで開き、
+  ゲームをダウンロード/インストールします。インストール済みゲームは
+  Portsメニューから起動します。
+- メインメニューのVOLKYQ4OS画面：QRコード付きのダウンロードと
+  サポートリンク。
+- Options > Updateでプログラムを更新します。アンインストールは
+  インストールが作ったファイルだけを消し、自分のファイルには触れません。
+- ゲームはSD2カードにインストールされ、プログラムはSD1にあります。
+
 ---
 
 ## 한국어
@@ -369,6 +596,49 @@ SHA256 (.img): `204db14485db624119cf98dd6dff0a45ff2f94ed8d5dc5798278e2822f78846c
   (2026년 11월 15일).
 - **시스템을 업데이트하지 마세요.** 이후 업데이트는 쿼드부트
   구성을 깨뜨립니다. 그래서 업데이트가 꺼져 있습니다.
+
+### VOLKYQ4OS 메뉴
+- Tools > VOLKYQ4OS. D-pad로 선택하고 **Start로 확인**합니다.
+  A 버튼은 확인이 아닙니다.
+- 메인 메뉴에서 실행 중인 시스템은 선택할 수 없습니다(흐리게 표시).
+  다른 시스템을 고르고 Start를 누르면 그 시스템으로 다시 시작합니다.
+- B = 백업, R = 복원, I = SD1 이미지, X = 종료.
+  메뉴를 닫는 것은 종료뿐입니다.
+- 확인 화면은 취소/아니요에서 열리므로 실수로 확인되지 않습니다.
+  좌/우로 바꾸고 Start로 확인합니다.
+- Start+Select는 긴급 종료: 메뉴가 멈추면 EmulationStation으로
+  돌아갑니다.
+- 백업: SD1/SD2/SD3를 따로, 마지막 백업과 여유/전체 공간을 보여줍니다.
+  카드가 없으면 흐리게 표시되고 선택할 수 없습니다. 여유가 2GB보다
+  적으면 백업이 시작되지 않습니다. 최신 백업과 그 전 백업이 보관됩니다.
+- SD1 이미지: 32/64/128/256/512GB. 이미지는 SD3에 쓰입니다. SD3가
+  없으면 크기를 선택할 수 없습니다. M = USB 연결, U = USB 해제,
+  F = 포맷, Z = 7z 분할. F와 크기 선택은 먼저 SD인지 USB인지 묻습니다:
+  SD = 카드에 직접 쓰기, USB = exFAT + .img 복사.
+  대상은 꽂힌 카드/USB뿐이며 SD1/SD2는 건드리지 않습니다.
+- 프로그램은 SD1에 있고 4개 시스템에서 같습니다. ROM 카드를 바꿔도
+  Tools는 바뀌지 않습니다.
+
+### Volky3DS
+![Volky3DS 메뉴](volky3ds-menu.png)
+- Tools > Volky3DS. 3DS 게임(.cia/.3ds/.cci)을 kit 폴더에 넣으세요:
+  `ports/volky3ds/` (SD1의 `volky-tools/device-kit/`).
+- `aes_keys.txt`와 `seeddb.bin`이 kit 폴더에 있어야 합니다. 이미지와
+  패키지에는 없으니 직접 넣으세요. seeddb:
+  https://github.com/ihaveamac/3DS-rom-tools/raw/master/seeddb/seeddb.bin
+- 메뉴에서 게임과 설치할 카드를 고르고 Start로 컴파일을 시작하세요.
+  컴파일은 기기에서 이루어지며 오래 걸립니다. 충전기를 연결하세요.
+  결과는 선택한 카드의 `ports/<게임 이름>/` 폴더에 설치됩니다.
+- 로그는 kit 폴더의 `volky3ds.log`에 있습니다.
+
+### Volkyport
+![Volkyport 메인 메뉴](volkyport-menu.png)
+- Volkyport는 Ports 아래에 있습니다. D-pad로 게임 목록을 보고 A로 열어
+  게임을 다운로드/설치하세요. 설치된 게임은 Ports 메뉴에서 시작합니다.
+- 메인 메뉴의 VOLKYQ4OS 화면: QR 코드가 있는 다운로드 및 후원 링크.
+- Options > Update가 프로그램을 업데이트합니다. 제거는 설치가 만든
+  파일만 지우며, 본인 파일은 건드리지 않습니다.
+- 게임은 SD2 카드에 설치되고, 프로그램은 SD1에 있습니다.
 
 ---
 
