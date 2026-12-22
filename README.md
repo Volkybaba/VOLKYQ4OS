@@ -1,3 +1,5 @@
+**Discord:** https://discord.gg/5xEezr7ku
+
 # VOLKYQ4OS v1 — RG353P/V/M Quad-Boot SD1 İmgesi (32GB)
 
 [![VOLKYQ4OS](https://img.youtube.com/vi/Z5bzNhbk0sI/maxresdefault.jpg)](https://youtu.be/Z5bzNhbk0sI)
