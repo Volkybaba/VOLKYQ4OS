@@ -71,6 +71,46 @@ Parça sayısı: 6
 - **Sistemleri güncellemeyin.** Sonraki güncellemeler quad-boot
   düzenini bozar; güncellemeler bu yüzden kapalıdır.
 
+### VOLKYQ4OS menü kullanımı
+- Tools > VOLKYQ4OS. Her şey D-pad ile seçilir, **Start ile onaylanır**.
+  A tuşu onay değildir.
+- Ana menüde çalışan sistem seçilemez (soluk görünür); başka sistem
+  seçip Start'a basınca cihaz o sistemle yeniden başlar.
+- B = Yedek al, R = Yedekten geri yükleme, I = SD1 imgesi,
+  X = Çıkış. Yalnız Çıkış menüyü kapatır.
+- Onay ekranları İptal/Hayır üzerinde açılır; kazara onay olmaz.
+  Sol/sağ ile değiştir, Start ile onayla.
+- Start+Select acil çıkış: menü takılırsa EmulationStation'a döner.
+- Yedek: SD1/SD2/SD3 ayrı ayrı, son yedek + boş/toplam alan görünür.
+  Kart yoksa soluk, seçilemez. 2GB'dan az boş alan varsa yedek başlamaz.
+  En yeni + bir önceki yedek tutulur.
+- SD1 imgesi: 32/64/128/256/512GB. İmge SD3'e yazılır, SD3 yoksa
+  boyutlar seçilemez. M = USB bağla, U = USB çıkar, F = Format,
+  Z = 7z bölme. F ve boyut seçimi önce SD mi USB mi diye sorar:
+  SD = doğrudan karta yazılır, USB = exFAT + .img kopyası.
+  Hedef yalnız takılı kart/USB'dir, SD1/SD2'ye dokunulmaz.
+- Programlar SD1'dedir, 4 sistemde de aynıdır; ROM kartı değişse de
+  Tools değişmez.
+
+### Volky3DS kullanımı
+- Tools > Volky3DS. 3DS oyununu (.cia/.3ds/.cci) kit klasörüne koy:
+  `ports/volky3ds/` (SD1'de `volky-tools/device-kit/`).
+- `aes_keys.txt` ve `seeddb.bin` kit klasöründe olmalı; imgede ve
+  pakette yoktur, kullanıcı koyar. seeddb:
+  https://github.com/ihaveamac/3DS-rom-tools/raw/master/seeddb/seeddb.bin
+- Menüde oyunu ve kurulacak kartı seç, Start ile derlemeyi başlat.
+  Derleme cihazda yapılır, uzun sürer; şarj takılı olsun.
+  Çıktı seçilen kartın `ports/<Oyun Adı>/` klasörüne kurulur.
+- Log kit klasöründe `volky3ds.log` dosyasındadır.
+
+### Volkyport kullanımı
+- Ports altında Volkyport. Oyun listesinde D-pad ile gez, A ile aç,
+  oyunu indir/kur, kurulu oyun Ports menüsünden başlatılır.
+- Ana menüde VOLKYQ4OS ekranı: indirme ve destek linkleri QR ile.
+- Options > Update programı günceller. Kaldırma yalnız kurulumun
+  kurduğu dosyaları siler, kendi dosyalarına dokunmaz.
+- Oyunlar SD2 kartına kurulur; program SD1'dedir.
+
 ---
 
 ## English
