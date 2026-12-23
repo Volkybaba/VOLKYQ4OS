@@ -2,7 +2,7 @@
 
 # VOLKYQ4OS v1 — RG353P/V/M Quad-Boot SD1 İmgesi (32GB)
 
-**İlgi alanları / Interests:** Antikythera, El Cezerî, C. Babbage, Enigma, ENIAC, 4004, Cray-1, C64, Web, Dreamcast, PS2, iPhone, D-Wave One, AI
+**İlgi alanları / Interests:** Antikythera, El Cezerî, C. Babbage, Enigma, ENIAC, 4004, Cray-1, C64, Web, Dreamcast, PS2, ASIMO, iPhone, D-Wave One, AI
 
 [![VOLKYQ4OS](https://img.youtube.com/vi/Z5bzNhbk0sI/maxresdefault.jpg)](https://youtu.be/Z5bzNhbk0sI)
 
