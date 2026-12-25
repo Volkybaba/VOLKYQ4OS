@@ -74,6 +74,8 @@ Parça sayısı: 6
   ROCKNIX 20261202 (2 Aralık 2026), Batocera 44 (15 Kasım 2026).
 - **Sistemleri güncellemeyin.** Sonraki güncellemeler quad-boot
   düzenini bozar; güncellemeler bu yüzden kapalıdır.
+- **ROCKNIX kapanış sonrası power ile açılmazsa:** Power tuşunu
+  10 saniye basılı tutup bırakın, sonra tekrar 3 saniye basılı tutun.
 
 ### VOLKYQ4OS menü kullanımı
 - Tools > VOLKYQ4OS. Her şey D-pad ile seçilir, **Start ile onaylanır**.
@@ -160,6 +162,8 @@ Number of parts: 6
   ROCKNIX 20261202 (2 December 2026), Batocera 44 (15 November 2026).
 - **Do not update the systems.** Later updates break the
   quad-boot layout; updates are off for this reason.
+- **If ROCKNIX will not power on after shutdown:** Hold the power
+  button for 10 seconds and release, then hold it again for 3 seconds.
 
 ### VOLKYQ4OS menu
 - Tools > VOLKYQ4OS. Select with the D-pad, **confirm with Start**.
@@ -250,6 +254,9 @@ Número de partes: 6
   (15 de noviembre de 2026).
 - **No actualices los sistemas.** Las actualizaciones posteriores
   rompen el quad-boot; por eso están desactivadas.
+- **Si ROCKNIX no enciende con el botón de encendido tras apagarse:**
+  Mantén pulsado el botón de encendido 10 segundos, suéltalo y
+  vuelve a mantenerlo pulsado 3 segundos.
 
 ### Menú VOLKYQ4OS
 - Tools > VOLKYQ4OS. Se selecciona con el D-pad y **se confirma con Start**.
@@ -341,6 +348,9 @@ Número de partes: 6
   (15 de novembro de 2026).
 - **Não atualize os sistemas.** Atualizações posteriores quebram o
   quad-boot; por isso estão desativadas.
+- **Se o ROCKNIX não ligar pelo botão de energia após desligar:**
+  Segure o botão de energia por 10 segundos, solte e segure
+  novamente por 3 segundos.
 
 ### Menu VOLKYQ4OS
 - Tools > VOLKYQ4OS. Selecione com o D-pad e **confirme com Start**.
@@ -427,6 +437,8 @@ SHA256 (.img)：`204db14485db624119cf98dd6dff0a45ff2f94ed8d5dc5798278e2822f78846
   （2026 年 11 月 15 日）。
 - **不要更新系统。** 后续更新会破坏四系统启动布局；
   因此更新已关闭。
+- **如果 ROCKNIX 关机后按电源键无法开机：** 按住电源键 10 秒后
+  松开，再按住 3 秒。
 
 ### VOLKYQ4OS 菜单
 - Tools > VOLKYQ4OS。用方向键选择，**用 Start 确认**。A 键不是确认。
@@ -510,6 +522,8 @@ SHA256 (.img)：`204db14485db624119cf98dd6dff0a45ff2f94ed8d5dc5798278e2822f78846
   （2026年11月15日）。
 - **システムを更新しないでください。** 後続の更新はクアッドブート
   構成を壊します。そのため更新はオフになっています。
+- **ROCKNIXがシャットダウン後に電源ボタンで起動しない場合：**
+  電源ボタンを10秒間押し続けて離し、もう一度3秒間押し続けます。
 
 ### VOLKYQ4OS メニュー
 - Tools > VOLKYQ4OS。D-padで選択し、**Startで確定**します。
@@ -600,6 +614,8 @@ SHA256 (.img): `204db14485db624119cf98dd6dff0a45ff2f94ed8d5dc5798278e2822f78846c
   (2026년 11월 15일).
 - **시스템을 업데이트하지 마세요.** 이후 업데이트는 쿼드부트
   구성을 깨뜨립니다. 그래서 업데이트가 꺼져 있습니다.
+- **ROCKNIX가 종료 후 전원 버튼으로 켜지지 않으면:** 전원 버튼을
+  10초간 누르고 있다가 놓고, 다시 3초간 누르세요.
 
 ### VOLKYQ4OS 메뉴
 - Tools > VOLKYQ4OS. D-pad로 선택하고 **Start로 확인**합니다.
