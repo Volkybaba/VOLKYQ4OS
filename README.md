@@ -34,6 +34,24 @@ Sistem seçimi, yedek alma/geri yükleme ve SD1 imgesi oluşturma
 **VOLKYQ4OS** menüsünden yapılır (Tools altında).
 Volkyport programı SD1'de hazır gelir; oyunlar SD2 kartına konur.
 
+### Türkçe — v2'de geliştirilenler
+
+- **Kartlar arası birleşik listeler:** Ports ve diğer tüm sistemlerde SD1/SD2/SD3'teki oyunlar kendi klasöründe ve kart etiketiyle görünür; oyun bulunduğu karttan çalışır.
+- **Çıkarılan kart temizliği:** SD2/SD3 çıkarılınca o kartın oyunları listeden düşer, kart geri takılınca yeniden gelir.
+- **SD1 her OS'ta bağlı:** Ports, SD2 takılıyken bile her OS'ta SD1'den gelir. ROCKNIX açılışta Ports/BIOS bağlama yarışı düzeltildi.
+- **Volkyport kart seçici:** Kurulumda SD1/SD2/SD3 seçilebilir; Volkyport üç karttaki portları görüp kaldırabilir.
+- **AmberELEC:** 130 sistem eşitliği, SD3 desteği, Tools programlarının açılışta kaybolması kalıcı düzeltildi, açılış sesi çeyreğe indirildi ve Select+Start düzeltildi.
+- **ROCKNIX:** 132 sistem, eksik klasörler, DOS/MSX ve BIOS bağlama düzeltmeleri, Select+Start düzeltildi.
+- **Batocera:** 218 sistem taraması, eksik RetroArch çekirdekleri, DOS düzeltmesi ve Select+Start düzeltildi.
+- **dArkOS:** SD3'ün restart sonrası kaybolması ve ES'de D-pad'in çift adım atması kalıcı düzeltildi.
+- **Uzun oyun adları:** 3 saniye sonra kayarak tam görünür.
+- **Volky3DS:** Log, seeddb desteği ve sarı ekran düzeltmesi eklendi; Nintendo anahtarları ve derlenmiş oyunlar imgeye girmez.
+- **Zstd imge oluşturma:** 7z yerine zstd kullanılır; FAT32'ye uygun 1,9 GB parçalar, checksum ve iç boyut doğrulaması vardır. Cihazda imge oluşturma ortalama yaklaşık **72 dakika** sürer; 7z ile yaklaşık **180 dakika** sürüyordu.
+- **Daha güçlü temizlik:** Taze machine-id; Wi-Fi, Tailscale ve SSH bilgileri, Wine prefix'leri, kişisel kayıtlar ve deneme dosyaları imge dışında tutulur.
+- **ROCKNIX güç notu:** Kapanış sonrası açılmama durumunda Power'a 10 saniye basıp bırakma, sonra 3 saniye basma bilgisi eklendi.
+
+Syberia imgenin içinde değildir; ayrıca Volkyport'ta yayınlandı.
+
 ### Kurulum
 1. Bütün parçaları indir: `volkyq4os-32gb.img.7z.001`, `.002`, ...
    Hepsi aynı klasörde olmalı.
@@ -130,6 +148,24 @@ OS switching, backup/restore and SD1 image creation live in the
 **VOLKYQ4OS** menu (under Tools). Volkyport comes preinstalled on
 SD1; put your games on the SD2 card.
 
+### English — What's improved in v2
+
+- **Unified cross-card lists:** In Ports and every other system, games on SD1/SD2/SD3 appear in their own folder with a card label and run from the card they are on.
+- **Removed-card cleanup:** When SD2/SD3 is removed, that card's games leave the lists; they return when the card is reinserted.
+- **SD1 mounted in every OS:** Ports comes from SD1 in every OS, even with SD2 inserted. The ROCKNIX boot-time Ports/BIOS mounting race was fixed.
+- **Volkyport card picker:** SD1/SD2/SD3 can be chosen during installation; Volkyport can see and remove ports on all three cards.
+- **AmberELEC:** 130-system parity, SD3 support, a permanent fix for Tools programs disappearing at boot, boot sound reduced to one quarter, and Select+Start fixed.
+- **ROCKNIX:** 132 systems, missing folders, DOS/MSX and BIOS mounting fixes, and Select+Start fixed.
+- **Batocera:** 218-system scan, missing RetroArch cores, DOS fix, and Select+Start fixed.
+- **dArkOS:** SD3 disappearing after restart and the ES D-pad double-step were permanently fixed.
+- **Long game names:** They scroll after 3 seconds so the full name can be read.
+- **Volky3DS:** Log, seeddb support, and a yellow-screen fix were added; Nintendo keys and compiled games are not included in the image.
+- **Zstd image creation:** Zstd replaces 7z, with FAT32-friendly 1.9 GB parts, checksums, and inner-size verification. Creating an image on the device takes about **72 minutes** on average, compared with about **180 minutes** with 7z.
+- **Stronger cleaning:** A fresh machine-id is used; Wi-Fi, Tailscale and SSH data, Wine prefixes, personal saves, and trial files are kept out of the image.
+- **ROCKNIX power note:** If it will not power on after shutdown, hold Power for 10 seconds, release it, then hold it again for 3 seconds.
+
+Syberia is not included in the image; it was published separately in Volkyport.
+
 ### Install
 1. Download all parts: `volkyq4os-32gb.img.7z.001`, `.002`, ...
    Keep them in the same folder.
@@ -220,6 +256,24 @@ Batocera**. El cambio de sistema, la copia de seguridad/restauración
 y la creación de imagen SD1 están en el menú **VOLKYQ4OS**
 (en Tools). Volkyport viene instalado en SD1; los juegos van en la
 tarjeta SD2.
+
+### Español — Mejoras de la v2
+
+- **Listas unificadas entre tarjetas:** En Ports y en todos los demás sistemas, los juegos de SD1/SD2/SD3 aparecen en su propia carpeta con la etiqueta de la tarjeta y se ejecutan desde la tarjeta donde están.
+- **Limpieza al retirar una tarjeta:** Al retirar SD2/SD3, los juegos de esa tarjeta desaparecen de las listas y vuelven al reinsertarla.
+- **SD1 montada en todos los sistemas:** Ports viene de SD1 en todos los sistemas, incluso con SD2 insertada. Se corrigió la condición de carrera de montaje de Ports/BIOS al arrancar ROCKNIX.
+- **Selector de tarjeta de Volkyport:** Durante la instalación se puede elegir SD1/SD2/SD3; Volkyport puede ver y eliminar ports de las tres tarjetas.
+- **AmberELEC:** Paridad de 130 sistemas, compatibilidad con SD3, corrección permanente de la desaparición de programas de Tools al arrancar, sonido de arranque reducido a un cuarto y Select+Start corregido.
+- **ROCKNIX:** 132 sistemas, carpetas faltantes, correcciones de montaje de DOS/MSX y BIOS, y Select+Start corregido.
+- **Batocera:** Escaneo de 218 sistemas, núcleos RetroArch faltantes, corrección de DOS y Select+Start corregido.
+- **dArkOS:** Se corrigieron de forma permanente la desaparición de SD3 tras reiniciar y el doble paso del D-pad en ES.
+- **Nombres largos de juegos:** Se desplazan tras 3 segundos para poder leer el nombre completo.
+- **Volky3DS:** Se añadieron registro, compatibilidad con seeddb y corrección de la pantalla amarilla; las claves de Nintendo y los juegos compilados no se incluyen en la imagen.
+- **Creación de imagen con Zstd:** Zstd sustituye a 7z, con partes de 1,9 GB compatibles con FAT32, sumas de comprobación y verificación del tamaño interno. Crear una imagen en el dispositivo tarda unos **72 minutos** de media, frente a unos **180 minutos** con 7z.
+- **Limpieza más completa:** Se usa un machine-id nuevo; los datos de Wi-Fi, Tailscale y SSH, los prefijos de Wine, las partidas personales y los archivos de prueba quedan fuera de la imagen.
+- **Nota de encendido de ROCKNIX:** Si no enciende tras apagarse, mantén pulsado Power durante 10 segundos, suéltalo y vuelve a mantenerlo pulsado 3 segundos.
+
+Syberia no está incluido en la imagen; se publicó por separado en Volkyport.
 
 ### Instalación
 1. Descarga todas las partes: `volkyq4os-32gb.img.7z.001`,
@@ -315,6 +369,24 @@ Batocera**. A troca de sistema, backup/restauração e criação de
 imagem SD1 estão no menu **VOLKYQ4OS** (em Tools). O Volkyport
 vem instalado no SD1; os jogos vão no cartão SD2.
 
+### Português (Brasil) — Melhorias da v2
+
+- **Listas unificadas entre cartões:** Em Ports e em todos os outros sistemas, os jogos do SD1/SD2/SD3 aparecem em sua própria pasta com o rótulo do cartão e rodam a partir do cartão onde estão.
+- **Limpeza de cartão removido:** Ao remover o SD2/SD3, os jogos desse cartão saem das listas e voltam quando o cartão é reinserido.
+- **SD1 montado em todos os sistemas:** Ports vem do SD1 em todos os sistemas, mesmo com o SD2 inserido. A condição de corrida na montagem de Ports/BIOS na inicialização do ROCKNIX foi corrigida.
+- **Seletor de cartão do Volkyport:** SD1/SD2/SD3 pode ser escolhido durante a instalação; o Volkyport pode ver e remover ports dos três cartões.
+- **AmberELEC:** Paridade de 130 sistemas, suporte a SD3, correção permanente do desaparecimento dos programas de Tools na inicialização, som de inicialização reduzido a um quarto e Select+Start corrigido.
+- **ROCKNIX:** 132 sistemas, pastas faltantes, correções de montagem de DOS/MSX e BIOS, e Select+Start corrigido.
+- **Batocera:** Varredura de 218 sistemas, núcleos RetroArch faltantes, correção de DOS e Select+Start corrigido.
+- **dArkOS:** O desaparecimento do SD3 após reiniciar e o passo duplo do D-pad no ES foram corrigidos permanentemente.
+- **Nomes longos de jogos:** Eles rolam após 3 segundos para que o nome completo possa ser lido.
+- **Volky3DS:** Log, suporte a seeddb e correção da tela amarela foram adicionados; chaves Nintendo e jogos compilados não entram na imagem.
+- **Criação de imagem com Zstd:** O Zstd substitui o 7z, com partes de 1,9 GB compatíveis com FAT32, checksums e verificação do tamanho interno. Criar uma imagem no aparelho leva em média cerca de **72 minutos**, contra cerca de **180 minutos** com 7z.
+- **Limpeza mais forte:** Um machine-id novo é usado; dados de Wi-Fi, Tailscale e SSH, prefixos Wine, saves pessoais e arquivos de teste ficam fora da imagem.
+- **Nota de energia do ROCKNIX:** Se ele não ligar após desligar, segure Power por 10 segundos, solte e segure novamente por 3 segundos.
+
+Syberia não está incluído na imagem; foi publicado separadamente no Volkyport.
+
 ### Instalação
 1. Baixe todas as partes: `volkyq4os-32gb.img.7z.001`,
    `.002`, ... Todas na mesma pasta.
@@ -408,6 +480,24 @@ Número de partes: 6
 系统切换、备份/恢复和 SD1 镜像制作都在 **VOLKYQ4OS** 菜单中
 （位于 Tools 下）。Volkyport 已预装在 SD1 上；游戏请放在 SD2 卡上。
 
+### 中文 — v2 的改进
+
+- **跨卡统一列表：** 在 Ports 和其他所有系统中，SD1/SD2/SD3 上的游戏都会显示在各自的文件夹中并带有卡标签，并从所在卡运行。
+- **拔卡清理：** 拔出 SD2/SD3 后，该卡的游戏会从列表中消失；重新插入后会恢复。
+- **每个系统都挂载 SD1：** 即使插入 SD2，每个系统中的 Ports 也来自 SD1。ROCKNIX 启动时 Ports/BIOS 挂载竞态已修复。
+- **Volkyport 选卡：** 安装时可选择 SD1/SD2/SD3；Volkyport 可以查看并删除三张卡上的 ports。
+- **AmberELEC：** 130 个系统对齐、SD3 支持、永久修复 Tools 程序在启动时消失、启动声音降至四分之一，并修复 Select+Start。
+- **ROCKNIX：** 132 个系统、缺失文件夹、DOS/MSX 和 BIOS 挂载修复，并修复 Select+Start。
+- **Batocera：** 218 个系统扫描、缺失的 RetroArch 核心、DOS 修复，并修复 Select+Start。
+- **dArkOS：** 永久修复重启后 SD3 消失以及 ES 中方向键跳两格的问题。
+- **长游戏名：** 3 秒后滚动显示，以便读完完整名称。
+- **Volky3DS：** 增加了日志、seeddb 支持和黄屏修复；Nintendo 密钥和已编译游戏不包含在镜像中。
+- **Zstd 镜像制作：** 用 Zstd 代替 7z，分卷为适合 FAT32 的 1.9 GB，带校验和与内部大小验证。在设备上制作镜像平均约需 **72 分钟**，而 7z 约需 **180 分钟**。
+- **更彻底的清理：** 使用新的 machine-id；Wi-Fi、Tailscale 和 SSH 数据、Wine 前缀、个人存档和测试文件都不会进入镜像。
+- **ROCKNIX 电源说明：** 如果关机后无法开机，请按住 Power 10 秒后松开，再按住 3 秒。
+
+Syberia 不包含在镜像中；它已单独发布在 Volkyport 中。
+
 ### 安装
 1. 下载全部 6 个分卷：`volkyq4os-32gb.img.7z.001`、`.002` 等，
    全部放在同一个文件夹里。
@@ -486,6 +576,24 @@ Batocera**。システムの切り替え、バックアップ/復元、SD1イメ
 作成は **VOLKYQ4OS** メニュー（Tools 内）で行います。
 Volkyport は SD1 にインストール済みです。ゲームは SD2 カードに
 入れてください。
+
+### 日本語 — v2の改善点
+
+- **カード横断の統一リスト：** Portsと他のすべてのシステムで、SD1/SD2/SD3のゲームがそれぞれのフォルダにカードラベル付きで表示され、入っているカードから起動します。
+- **カード取り外し時の整理：** SD2/SD3を取り外すと、そのカードのゲームはリストから消え、再挿入すると戻ります。
+- **すべてのOSでSD1をマウント：** SD2が入っていても、すべてのOSでPortsはSD1から来ます。ROCKNIX起動時のPorts/BIOSマウント競合を修正しました。
+- **Volkyportのカード選択：** インストール時にSD1/SD2/SD3を選べます。Volkyportは3枚すべてのカードのportを表示・削除できます。
+- **AmberELEC：** 130システムの一致、SD3対応、起動時にToolsのプログラムが消える問題の恒久修正、起動音を4分の1に低減、Select+Startの修正。
+- **ROCKNIX：** 132システム、不足フォルダ、DOS/MSXとBIOSマウントの修正、Select+Startの修正。
+- **Batocera：** 218システムのスキャン、不足していたRetroArchコア、DOSの修正、Select+Startの修正。
+- **dArkOS：** 再起動後にSD3が消える問題と、ESでD-padが2段進む問題を恒久修正しました。
+- **長いゲーム名：** 3秒後にスクロールし、名前全体を読めます。
+- **Volky3DS：** ログ、seeddb対応、黄色画面の修正を追加しました。Nintendoキーとコンパイル済みゲームはイメージに含まれません。
+- **Zstdイメージ作成：** 7zの代わりにZstdを使い、FAT32に適した1.9 GBパート、チェックサム、内部サイズ検証を行います。本体でのイメージ作成は平均約**72分**で、7zの約**180分**より短くなりました。
+- **より強いクリーニング：** 新しいmachine-idを使い、Wi-Fi、Tailscale、SSHのデータ、Wineプレフィックス、個人セーブ、試行ファイルはイメージに入れません。
+- **ROCKNIX電源メモ：** シャットダウン後に電源が入らない場合は、Powerを10秒押し続けて離し、もう一度3秒押し続けます。
+
+Syberiaはイメージに含まれていません。Volkyportで別途公開されています。
 
 ### インストール
 1. 全6パートをダウンロードします：
@@ -581,6 +689,24 @@ SHA256 (.img)：`204db14485db624119cf98dd6dff0a45ff2f94ed8d5dc5798278e2822f78846
 Batocera**. 시스템 전환, 백업/복원, SD1 이미지 만들기는
 **VOLKYQ4OS** 메뉴(Tools 아래)에서 합니다. Volkyport는 SD1에
 미리 설치되어 있습니다. 게임은 SD2 카드에 넣으세요.
+
+### 한국어 — v2 개선 사항
+
+- **카드 간 통합 목록:** Ports와 다른 모든 시스템에서 SD1/SD2/SD3의 게임이 각 폴더에 카드 라벨과 함께 표시되고, 들어 있는 카드에서 실행됩니다.
+- **카드 제거 시 정리:** SD2/SD3를 제거하면 그 카드의 게임이 목록에서 사라지고, 다시 꽂으면 돌아옵니다.
+- **모든 OS에서 SD1 마운트:** SD2가 꽂혀 있어도 모든 OS에서 Ports는 SD1에서 옵니다. ROCKNIX 부팅 시 Ports/BIOS 마운트 경합을 수정했습니다.
+- **Volkyport 카드 선택:** 설치할 때 SD1/SD2/SD3를 선택할 수 있으며, Volkyport는 세 카드의 port를 모두 보고 제거할 수 있습니다.
+- **AmberELEC:** 130개 시스템 일치, SD3 지원, 부팅 시 Tools 프로그램이 사라지는 문제의 영구 수정, 부팅 소리를 4분의 1로 줄이고 Select+Start를 수정했습니다.
+- **ROCKNIX:** 132개 시스템, 누락된 폴더, DOS/MSX 및 BIOS 마운트 수정, Select+Start 수정.
+- **Batocera:** 218개 시스템 스캔, 누락된 RetroArch 코어, DOS 수정, Select+Start 수정.
+- **dArkOS:** 재시작 후 SD3가 사라지는 문제와 ES에서 D-pad가 두 칸씩 움직이는 문제를 영구 수정했습니다.
+- **긴 게임 이름:** 3초 후 스크롤되어 전체 이름을 읽을 수 있습니다.
+- **Volky3DS:** 로그, seeddb 지원, 노란 화면 수정이 추가되었습니다. Nintendo 키와 컴파일된 게임은 이미지에 포함되지 않습니다.
+- **Zstd 이미지 만들기:** 7z 대신 Zstd를 사용하며, FAT32에 맞는 1.9 GB 파트, 체크섬, 내부 크기 검증을 제공합니다. 기기에서 이미지를 만드는 데 평균 약 **72분**이 걸리며, 7z의 약 **180분**보다 짧습니다.
+- **더 강한 정리:** 새 machine-id를 사용하고, Wi-Fi, Tailscale, SSH 데이터, Wine 프리픽스, 개인 세이브, 시험 파일은 이미지에 넣지 않습니다.
+- **ROCKNIX 전원 참고:** 종료 후 전원이 켜지지 않으면 Power를 10초간 누르고 있다가 놓고, 다시 3초간 누르세요.
+
+Syberia는 이미지에 포함되어 있지 않으며, Volkyport에 별도로 공개되었습니다.
 
 ### 설치
 1. 6개 파트를 모두 다운로드하세요:
