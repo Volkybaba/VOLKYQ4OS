@@ -52,6 +52,11 @@ Volkyport programı SD1'de hazır gelir; oyunlar SD2 kartına konur.
 
 Syberia imgenin içinde değildir; ayrıca Volkyport'ta yayınlandı.
 
+### Türkçe — v2.1'de düzeltilenler
+
+- **dArkOS SD3 Ports:** SD3 takılıyken açılışta Ports klasörünün kaybolması kalıcı düzeltildi; iki senkron servisinin çakışması giderildi, tek senkron ES'den önce çalışır.
+- **Volky3DS B tuşu:** Oyun listesinde B artık programı kapatmaz; kart seçimi ekranında B oyun listesine döner, çıkış Start+Select ile yapılır. Düzeltme 4 OS'te de uygulandı.
+
 ### Kurulum
 1. Bütün parçaları indir: `volkyq4os-32gb.img.7z.001`, `.002`, ...
    Hepsi aynı klasörde olmalı.
@@ -166,6 +171,11 @@ SD1; put your games on the SD2 card.
 
 Syberia is not included in the image; it was published separately in Volkyport.
 
+### English — What's fixed in v2.1
+
+- **dArkOS SD3 Ports:** The Ports folder disappearing at boot with SD3 inserted was permanently fixed; the clash between two sync services was removed, and a single sync now runs before ES.
+- **Volky3DS B button:** B no longer closes the program in the game list; on the card selection screen B returns to the game list, and Start+Select exits. The fix was applied in all 4 OSes.
+
 ### Install
 1. Download all parts: `volkyq4os-32gb.img.7z.001`, `.002`, ...
    Keep them in the same folder.
@@ -274,6 +284,11 @@ tarjeta SD2.
 - **Nota de encendido de ROCKNIX:** Si no enciende tras apagarse, mantén pulsado Power durante 10 segundos, suéltalo y vuelve a mantenerlo pulsado 3 segundos.
 
 Syberia no está incluido en la imagen; se publicó por separado en Volkyport.
+
+### Español — Correcciones de la v2.1
+
+- **dArkOS SD3 Ports:** Se corrigió de forma permanente la desaparición de la carpeta Ports al arrancar con SD3 insertada; se eliminó el conflicto entre dos servicios de sincronización y ahora una única sincronización se ejecuta antes de ES.
+- **Botón B de Volky3DS:** B ya no cierra el programa en la lista de juegos; en la pantalla de selección de tarjeta, B vuelve a la lista de juegos y Start+Select sale. La corrección se aplicó en los 4 sistemas.
 
 ### Instalación
 1. Descarga todas las partes: `volkyq4os-32gb.img.7z.001`,
@@ -387,6 +402,11 @@ vem instalado no SD1; os jogos vão no cartão SD2.
 
 Syberia não está incluído na imagem; foi publicado separadamente no Volkyport.
 
+### Português (Brasil) — Correções da v2.1
+
+- **dArkOS SD3 Ports:** O desaparecimento da pasta Ports na inicialização com o SD3 inserido foi corrigido permanentemente; o conflito entre dois serviços de sincronização foi removido e uma única sincronização agora roda antes do ES.
+- **Botão B do Volky3DS:** B não fecha mais o programa na lista de jogos; na tela de seleção de cartão, B volta à lista de jogos e Start+Select sai. A correção foi aplicada nos 4 sistemas.
+
 ### Instalação
 1. Baixe todas as partes: `volkyq4os-32gb.img.7z.001`,
    `.002`, ... Todas na mesma pasta.
@@ -498,6 +518,11 @@ Número de partes: 6
 
 Syberia 不包含在镜像中；它已单独发布在 Volkyport 中。
 
+### 中文 — v2.1 的修复
+
+- **dArkOS SD3 Ports：** 永久修复插入 SD3 时开机 Ports 文件夹消失的问题；消除了两个同步服务之间的冲突，现在只有一个同步在 ES 之前运行。
+- **Volky3DS B 键：** 在游戏列表中 B 不再关闭程序；在选卡画面 B 返回游戏列表，Start+Select 退出。该修复已应用于全部 4 个系统。
+
 ### 安装
 1. 下载全部 6 个分卷：`volkyq4os-32gb.img.7z.001`、`.002` 等，
    全部放在同一个文件夹里。
@@ -594,6 +619,11 @@ Volkyport は SD1 にインストール済みです。ゲームは SD2 カード
 - **ROCKNIX電源メモ：** シャットダウン後に電源が入らない場合は、Powerを10秒押し続けて離し、もう一度3秒押し続けます。
 
 Syberiaはイメージに含まれていません。Volkyportで別途公開されています。
+
+### 日本語 — v2.1の修正点
+
+- **dArkOS SD3 Ports：** SD3挿入時に起動時にPortsフォルダが消える問題を恒久修正しました。2つの同期サービスの競合をなくし、ESの前に単一の同期が実行されます。
+- **Volky3DS Bボタン：** ゲームリストでBを押してもプログラムが閉じなくなりました。カード選択画面ではBでゲームリストに戻り、Start+Selectで終了します。修正は4つのOSすべてに適用されています。
 
 ### インストール
 1. 全6パートをダウンロードします：
@@ -707,6 +737,11 @@ Batocera**. 시스템 전환, 백업/복원, SD1 이미지 만들기는
 - **ROCKNIX 전원 참고:** 종료 후 전원이 켜지지 않으면 Power를 10초간 누르고 있다가 놓고, 다시 3초간 누르세요.
 
 Syberia는 이미지에 포함되어 있지 않으며, Volkyport에 별도로 공개되었습니다.
+
+### 한국어 — v2.1 수정 사항
+
+- **dArkOS SD3 Ports:** SD3가 꽂혀 있을 때 부팅 시 Ports 폴더가 사라지는 문제를 영구 수정했습니다. 두 동기화 서비스의 충돌을 제거했고, 이제 하나의 동기화가 ES 전에 실행됩니다.
+- **Volky3DS B 버튼:** 게임 목록에서 B를 눌러도 프로그램이 닫히지 않습니다. 카드 선택 화면에서는 B가 게임 목록으로 돌아가고, Start+Select로 종료합니다. 수정은 4개 OS 모두에 적용되었습니다.
 
 ### 설치
 1. 6개 파트를 모두 다운로드하세요:
