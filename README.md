@@ -46,7 +46,7 @@ Volkyport programı SD1'de hazır gelir; oyunlar SD2 kartına konur.
 - **dArkOS:** SD3'ün restart sonrası kaybolması ve ES'de D-pad'in çift adım atması kalıcı düzeltildi.
 - **Uzun oyun adları:** 3 saniye sonra kayarak tam görünür.
 - **Volky3DS:** Log, seeddb desteği ve sarı ekran düzeltmesi eklendi; Nintendo anahtarları ve derlenmiş oyunlar imgeye girmez.
-- **Zstd imge oluşturma:** 7z yerine zstd kullanılır; FAT32'ye uygun 1,9 GB parçalar, checksum ve iç boyut doğrulaması vardır. Cihazda imge oluşturma ortalama yaklaşık **72 dakika** sürer; 7z ile yaklaşık **180 dakika** sürüyordu.
+- **Zstd imge oluşturma:** 7z yerine zstd kullanılır; FAT32'ye uygun 1,9 GB parçalar, checksum ve iç boyut doğrulaması vardır. Cihazda imge oluşturma SD2 ve SD3'e doğrulama dahil yaklaşık **77-78 dakika** sürer; 7z ile yaklaşık **180 dakika** sürüyordu.
 - **Daha güçlü temizlik:** Taze machine-id; Wi-Fi, Tailscale ve SSH bilgileri, Wine prefix'leri, kişisel kayıtlar ve deneme dosyaları imge dışında tutulur.
 - **ROCKNIX güç notu:** Kapanış sonrası açılmama durumunda Power'a 10 saniye basıp bırakma, sonra 3 saniye basma bilgisi eklendi.
 
@@ -165,7 +165,7 @@ SD1; put your games on the SD2 card.
 - **dArkOS:** SD3 disappearing after restart and the ES D-pad double-step were permanently fixed.
 - **Long game names:** They scroll after 3 seconds so the full name can be read.
 - **Volky3DS:** Log, seeddb support, and a yellow-screen fix were added; Nintendo keys and compiled games are not included in the image.
-- **Zstd image creation:** Zstd replaces 7z, with FAT32-friendly 1.9 GB parts, checksums, and inner-size verification. Creating an image on the device takes about **72 minutes** on average, compared with about **180 minutes** with 7z.
+- **Zstd image creation:** Zstd replaces 7z, with FAT32-friendly 1.9 GB parts, checksums, and inner-size verification. Creating an image on the device to SD2 or SD3 takes about **77-78 minutes** including verification, compared with about **180 minutes** with 7z.
 - **Stronger cleaning:** A fresh machine-id is used; Wi-Fi, Tailscale and SSH data, Wine prefixes, personal saves, and trial files are kept out of the image.
 - **ROCKNIX power note:** If it will not power on after shutdown, hold Power for 10 seconds, release it, then hold it again for 3 seconds.
 
@@ -279,7 +279,7 @@ tarjeta SD2.
 - **dArkOS:** Se corrigieron de forma permanente la desaparición de SD3 tras reiniciar y el doble paso del D-pad en ES.
 - **Nombres largos de juegos:** Se desplazan tras 3 segundos para poder leer el nombre completo.
 - **Volky3DS:** Se añadieron registro, compatibilidad con seeddb y corrección de la pantalla amarilla; las claves de Nintendo y los juegos compilados no se incluyen en la imagen.
-- **Creación de imagen con Zstd:** Zstd sustituye a 7z, con partes de 1,9 GB compatibles con FAT32, sumas de comprobación y verificación del tamaño interno. Crear una imagen en el dispositivo tarda unos **72 minutos** de media, frente a unos **180 minutos** con 7z.
+- **Creación de imagen con Zstd:** Zstd sustituye a 7z, con partes de 1,9 GB compatibles con FAT32, sumas de comprobación y verificación del tamaño interno. Crear una imagen en el dispositivo en SD2 o SD3 tarda unos **77-78 minutos**, verificación incluida, frente a unos **180 minutos** con 7z.
 - **Limpieza más completa:** Se usa un machine-id nuevo; los datos de Wi-Fi, Tailscale y SSH, los prefijos de Wine, las partidas personales y los archivos de prueba quedan fuera de la imagen.
 - **Nota de encendido de ROCKNIX:** Si no enciende tras apagarse, mantén pulsado Power durante 10 segundos, suéltalo y vuelve a mantenerlo pulsado 3 segundos.
 
@@ -396,7 +396,7 @@ vem instalado no SD1; os jogos vão no cartão SD2.
 - **dArkOS:** O desaparecimento do SD3 após reiniciar e o passo duplo do D-pad no ES foram corrigidos permanentemente.
 - **Nomes longos de jogos:** Eles rolam após 3 segundos para que o nome completo possa ser lido.
 - **Volky3DS:** Log, suporte a seeddb e correção da tela amarela foram adicionados; chaves Nintendo e jogos compilados não entram na imagem.
-- **Criação de imagem com Zstd:** O Zstd substitui o 7z, com partes de 1,9 GB compatíveis com FAT32, checksums e verificação do tamanho interno. Criar uma imagem no aparelho leva em média cerca de **72 minutos**, contra cerca de **180 minutos** com 7z.
+- **Criação de imagem com Zstd:** O Zstd substitui o 7z, com partes de 1,9 GB compatíveis com FAT32, checksums e verificação do tamanho interno. Criar uma imagem no aparelho para SD2 ou SD3 leva cerca de **77-78 minutos**, incluindo a verificação, contra cerca de **180 minutos** com 7z.
 - **Limpeza mais forte:** Um machine-id novo é usado; dados de Wi-Fi, Tailscale e SSH, prefixos Wine, saves pessoais e arquivos de teste ficam fora da imagem.
 - **Nota de energia do ROCKNIX:** Se ele não ligar após desligar, segure Power por 10 segundos, solte e segure novamente por 3 segundos.
 
@@ -512,7 +512,7 @@ Número de partes: 6
 - **dArkOS：** 永久修复重启后 SD3 消失以及 ES 中方向键跳两格的问题。
 - **长游戏名：** 3 秒后滚动显示，以便读完完整名称。
 - **Volky3DS：** 增加了日志、seeddb 支持和黄屏修复；Nintendo 密钥和已编译游戏不包含在镜像中。
-- **Zstd 镜像制作：** 用 Zstd 代替 7z，分卷为适合 FAT32 的 1.9 GB，带校验和与内部大小验证。在设备上制作镜像平均约需 **72 分钟**，而 7z 约需 **180 分钟**。
+- **Zstd 镜像制作：** 用 Zstd 代替 7z，分卷为适合 FAT32 的 1.9 GB，带校验和与内部大小验证。在设备上向 SD2 或 SD3 制作镜像（含验证）约需 **77-78 分钟**，而 7z 约需 **180 分钟**。
 - **更彻底的清理：** 使用新的 machine-id；Wi-Fi、Tailscale 和 SSH 数据、Wine 前缀、个人存档和测试文件都不会进入镜像。
 - **ROCKNIX 电源说明：** 如果关机后无法开机，请按住 Power 10 秒后松开，再按住 3 秒。
 
@@ -614,7 +614,7 @@ Volkyport は SD1 にインストール済みです。ゲームは SD2 カード
 - **dArkOS：** 再起動後にSD3が消える問題と、ESでD-padが2段進む問題を恒久修正しました。
 - **長いゲーム名：** 3秒後にスクロールし、名前全体を読めます。
 - **Volky3DS：** ログ、seeddb対応、黄色画面の修正を追加しました。Nintendoキーとコンパイル済みゲームはイメージに含まれません。
-- **Zstdイメージ作成：** 7zの代わりにZstdを使い、FAT32に適した1.9 GBパート、チェックサム、内部サイズ検証を行います。本体でのイメージ作成は平均約**72分**で、7zの約**180分**より短くなりました。
+- **Zstdイメージ作成：** 7zの代わりにZstdを使い、FAT32に適した1.9 GBパート、チェックサム、内部サイズ検証を行います。本体でのSD2／SD3へのイメージ作成は検証込みで約**77-78分**で、7zの約**180分**より短くなりました。
 - **より強いクリーニング：** 新しいmachine-idを使い、Wi-Fi、Tailscale、SSHのデータ、Wineプレフィックス、個人セーブ、試行ファイルはイメージに入れません。
 - **ROCKNIX電源メモ：** シャットダウン後に電源が入らない場合は、Powerを10秒押し続けて離し、もう一度3秒押し続けます。
 
@@ -732,7 +732,7 @@ Batocera**. 시스템 전환, 백업/복원, SD1 이미지 만들기는
 - **dArkOS:** 재시작 후 SD3가 사라지는 문제와 ES에서 D-pad가 두 칸씩 움직이는 문제를 영구 수정했습니다.
 - **긴 게임 이름:** 3초 후 스크롤되어 전체 이름을 읽을 수 있습니다.
 - **Volky3DS:** 로그, seeddb 지원, 노란 화면 수정이 추가되었습니다. Nintendo 키와 컴파일된 게임은 이미지에 포함되지 않습니다.
-- **Zstd 이미지 만들기:** 7z 대신 Zstd를 사용하며, FAT32에 맞는 1.9 GB 파트, 체크섬, 내부 크기 검증을 제공합니다. 기기에서 이미지를 만드는 데 평균 약 **72분**이 걸리며, 7z의 약 **180분**보다 짧습니다.
+- **Zstd 이미지 만들기:** 7z 대신 Zstd를 사용하며, FAT32에 맞는 1.9 GB 파트, 체크섬, 내부 크기 검증을 제공합니다. 기기에서 SD2 또는 SD3로 이미지를 만드는 데 검증 포함 약 **77-78분**이 걸리며, 7z의 약 **180분**보다 짧습니다.
 - **더 강한 정리:** 새 machine-id를 사용하고, Wi-Fi, Tailscale, SSH 데이터, Wine 프리픽스, 개인 세이브, 시험 파일은 이미지에 넣지 않습니다.
 - **ROCKNIX 전원 참고:** 종료 후 전원이 켜지지 않으면 Power를 10초간 누르고 있다가 놓고, 다시 3초간 누르세요.
 
