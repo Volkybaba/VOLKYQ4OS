@@ -1,6 +1,6 @@
 **Discord:** https://discord.gg/5xEezr7ku
 
-# VOLKYQ4OS v1 — RG353P/V/M Quad-Boot SD1 İmgesi (32GB)
+# VOLKYQ4OS v2.2 — RG353P/V/M Quad-Boot SD1 İmgesi (32GB)
 
 **İlgi alanları / Interests:** Antikythera, El Cezerî, C. Babbage, Enigma, ENIAC, 4004, Cray-1, C64, Web, Dreamcast, PS2, ASIMO, iPhone, D-Wave One, AI
 
@@ -57,11 +57,23 @@ Syberia imgenin içinde değildir; ayrıca Volkyport'ta yayınlandı.
 - **dArkOS SD3 Ports:** SD3 takılıyken açılışta Ports klasörünün kaybolması kalıcı düzeltildi; iki senkron servisinin çakışması giderildi, tek senkron ES'den önce çalışır.
 - **Volky3DS B tuşu:** Oyun listesinde B artık programı kapatmaz; kart seçimi ekranında B oyun listesine döner, çıkış Start+Select ile yapılır. Düzeltme 4 OS'te de uygulandı.
 
+### Türkçe — v2.2'de düzeltilenler
+
+- **SD2/SD3 kart tanıma:** Kart, yuvasına göre tanınır; boş kart okuyucu takılıyken SD3 var sanılmaz.
+- **AmberELEC FAT32:** SD2 yuvasındaki FAT32 kartla AmberELEC artık kapanmadan açılır.
+- **Batocera:** Açılışta çift kart taraması ve şarj LED'inin yanmaması düzeltildi.
+- **Menü:** Alt menülerde "Ana Menü" yerine **Geri** bir önceki menüye döner; kilitli (soluk) satırlara imleç gelmez.
+- **Zstd imge oluşturma yalnız dArkOS'ta:** Diğer 3 sistemde Z satırı soluktur; hedef SD2 veya SD3 seçilir, en az 16GB boş alan gerekir.
+
 ### Kurulum
-1. Bütün parçaları indir: `volkyq4os-32gb.img.7z.001`, `.002`, ...
+1. v2.2 sürümünden 7 parçanın hepsini indir:
+   `volkyq4os-sd1-32gb.img.zst.001` ... `.007`
+   (https://github.com/Volkybaba/VOLKYQ4OS/releases/tag/v2.2).
    Hepsi aynı klasörde olmalı.
-2. İlk parçaya (`.001`) sağ tıklayıp 7-Zip ile çıkart.
-   Çıkan dosya: `volkyq4os-32gb.img` (tam 32.000.000.000 bayt).
+2. İlk parçayı (`.001`) 7-Zip (24.01 veya üstü) ile aç; parçalar
+   ard arda okunur. Çıkan dosya: `volkyq4os-sd1-32gb.img`
+   (tam 32.000.000.000 bayt). 7-Zip açmazsa zstd aracını kullan:
+   https://github.com/meta/zstd/releases/tag/v1.6.0
 3. `.img` dosyasını en az 32GB bir SD karta Rufus veya balenaEtcher
    ile yaz. **Karttaki her şey silinir.**
 4. Yazma bitince Windows, tanımadığı bölümler için art arda
@@ -74,17 +86,9 @@ Syberia imgenin içinde değildir; ayrıca Volkyport'ta yayınlandı.
    kartın geri kalanına büyür. Bitene kadar cihazı kapatma,
    reset atma. Sistem değiştirmek için Tools > VOLKYQ4OS.
 
-SHA256 (.img): `204db14485db624119cf98dd6dff0a45ff2f94ed8d5dc5798278e2822f78846c`
-Parça sayısı: 6
-
-| Dosya / File / Archivo | Boyut (bayt) | SHA256 |
-|---|---|---|
-| volkyq4os-32gb.img.7z.001 | 1992294400 | 2be4e1182c0b01d0d1403fcc743d91c44617032cb08e26d806628a8b3a768712 |
-| volkyq4os-32gb.img.7z.002 | 1992294400 | 7d74dae5c7de034cd9ad5c76814def15c231517fb05256d593fddd80f0441117 |
-| volkyq4os-32gb.img.7z.003 | 1992294400 | 25338e17662b91a067d8eee6ce12fd63cf834e6b4a92ae718fbd785e4938bf41 |
-| volkyq4os-32gb.img.7z.004 | 1992294400 | fd428dc1e4fb63cf31d7409e117db979efcacfc98323e764bac9868414d8b9b9 |
-| volkyq4os-32gb.img.7z.005 | 1992294400 | 9e168946a64a6c54afb008e3118c9ffaa4deb695388fce2f944aa739d597dd39 |
-| volkyq4os-32gb.img.7z.006 | 1253355611 | cd79ce005cff69c5c269c2de6435a7a6c7c0f70d80d8915fd3a62d88b9b2098e |
+Parça sayısı: 7 (.001-.006 her biri 1.992.294.400 bayt,
+.007 877.993.712 bayt). Eski v1 sürümü aynı sayfada
+Releases altında durur.
 
 ### Notlar
 - Yalnız RG353P/V/M içindir; RG353VS ve RG353PS (1GB, yalnız Linux)
@@ -113,11 +117,12 @@ Parça sayısı: 6
 - Yedek: SD1/SD2/SD3 ayrı ayrı, son yedek + boş/toplam alan görünür.
   Kart yoksa soluk, seçilemez. 2GB'dan az boş alan varsa yedek başlamaz.
   En yeni + bir önceki yedek tutulur.
-- SD1 imgesi: 32/64/128/256/512GB. İmge SD3'e yazılır, SD3 yoksa
-  boyutlar seçilemez. M = USB bağla, U = USB çıkar, F = Format,
-  Z = 7z bölme. F ve boyut seçimi önce SD mi USB mi diye sorar:
-  SD = doğrudan karta yazılır, USB = exFAT + .img kopyası.
-  Hedef yalnız takılı kart/USB'dir, SD1/SD2'ye dokunulmaz.
+- SD1 imgesi: 32/64/128/256/512GB. M = USB bağla, U = USB çıkar,
+  F = Format, Z = Zstd imge oluşturma (yalnız dArkOS'ta; diğer
+  sistemlerde soluk). Z hedef kartı sorar: SD2 veya SD3, en az
+  16GB boş alan gerekir. F ve boyut seçimi önce SD mi USB mi diye
+  sorar: SD = doğrudan karta yazılır, USB = exFAT + .img kopyası.
+  Hedef yalnız seçilen/takılı kart/USB'dir, SD1'e dokunulmaz.
 - Programlar SD1'dedir, 4 sistemde de aynıdır; ROM kartı değişse de
   Tools değişmez.
 
@@ -176,11 +181,24 @@ Syberia is not included in the image; it was published separately in Volkyport.
 - **dArkOS SD3 Ports:** The Ports folder disappearing at boot with SD3 inserted was permanently fixed; the clash between two sync services was removed, and a single sync now runs before ES.
 - **Volky3DS B button:** B no longer closes the program in the game list; on the card selection screen B returns to the game list, and Start+Select exits. The fix was applied in all 4 OSes.
 
+### English — What's fixed in v2.2
+
+- **SD2/SD3 card detection:** Cards are identified by slot; an empty card reader no longer counts as an inserted SD3.
+- **AmberELEC FAT32:** AmberELEC now boots with a FAT32 card in the SD2 slot instead of shutting down.
+- **Batocera:** The double card scan at boot and the charging LED not lighting were fixed.
+- **Menu:** Submenus now say **Back** and return one menu at a time; the cursor never lands on locked (dimmed) rows.
+- **Zstd image creation in dArkOS only:** The Z row is dimmed in the other 3 systems; the target is SD2 or SD3 and needs at least 16GB free.
+
 ### Install
-1. Download all parts: `volkyq4os-32gb.img.7z.001`, `.002`, ...
+1. Download all 7 parts of v2.2:
+   `volkyq4os-sd1-32gb.img.zst.001` ... `.007`
+   (https://github.com/Volkybaba/VOLKYQ4OS/releases/tag/v2.2).
    Keep them in the same folder.
-2. Extract the first part (`.001`) with 7-Zip.
-   You get `volkyq4os-32gb.img` (exactly 32,000,000,000 bytes).
+2. Open the first part (`.001`) with 7-Zip (24.01 or newer);
+   the parts are read in sequence. You get
+   `volkyq4os-sd1-32gb.img` (exactly 32,000,000,000 bytes).
+   If 7-Zip does not open it, use the zstd tool:
+   https://github.com/meta/zstd/releases/tag/v1.6.0
 3. Write the `.img` to an SD card of at least 32GB with Rufus or
    balenaEtcher. **Everything on the card is erased.**
 4. After writing, Windows will repeatedly ask to format the
@@ -193,8 +211,9 @@ Syberia is not included in the image; it was published separately in Volkyport.
    Do not power off or reset until it finishes.
    To switch systems: Tools > VOLKYQ4OS.
 
-SHA256 (.img): `204db14485db624119cf98dd6dff0a45ff2f94ed8d5dc5798278e2822f78846c`
-Number of parts: 6
+Number of parts: 7 (.001-.006 are 1,992,294,400 bytes each,
+.007 is 877,993,712 bytes). The old v1 release stays under
+Releases on the same page.
 
 ### Notes
 - RG353P/V/M only; the RG353VS and RG353PS (1GB, Linux-only) are
@@ -225,11 +244,12 @@ Number of parts: 6
 - Backup: SD1/SD2/SD3 separately, last backup + free/total space shown.
   A missing card is dimmed and cannot be selected. Backup will not start
   with less than 2GB free. The newest backup and the one before it are kept.
-- SD1 image: 32/64/128/256/512GB. The image is written to SD3; without
-  SD3 the sizes cannot be selected. M = Mount USB, U = Unmount USB,
-  F = Format, Z = 7z split. F and the size selection first ask SD or USB:
+- SD1 image: 32/64/128/256/512GB. M = Mount USB, U = Unmount USB,
+  F = Format, Z = Create zstd image (dArkOS only; dimmed in the other
+  systems). Z asks for the target card: SD2 or SD3, with at least
+  16GB free. F and the size selection first ask SD or USB:
   SD = written directly to the card, USB = exFAT + .img copy.
-  The target is only the inserted card/USB; SD1/SD2 are never touched.
+  The target is only the chosen/inserted card/USB; SD1 is never touched.
 - Programs live on SD1 and are the same in all 4 systems; Tools do not
   change when the ROM card changes.
 
@@ -290,11 +310,24 @@ Syberia no está incluido en la imagen; se publicó por separado en Volkyport.
 - **dArkOS SD3 Ports:** Se corrigió de forma permanente la desaparición de la carpeta Ports al arrancar con SD3 insertada; se eliminó el conflicto entre dos servicios de sincronización y ahora una única sincronización se ejecuta antes de ES.
 - **Botón B de Volky3DS:** B ya no cierra el programa en la lista de juegos; en la pantalla de selección de tarjeta, B vuelve a la lista de juegos y Start+Select sale. La corrección se aplicó en los 4 sistemas.
 
+### Español — Correcciones de la v2.2
+
+- **Detección de tarjetas SD2/SD3:** Las tarjetas se identifican por su ranura; un lector de tarjetas vacío ya no cuenta como SD3 insertada.
+- **AmberELEC FAT32:** AmberELEC ahora arranca con una tarjeta FAT32 en la ranura SD2 en lugar de apagarse.
+- **Batocera:** Se corrigieron el doble escaneo de tarjetas al arrancar y el LED de carga que no se encendía.
+- **Menú:** Los submenús ahora dicen **Atrás** y vuelven un menú cada vez; el cursor nunca cae en filas bloqueadas (atenuadas).
+- **Creación de imagen Zstd solo en dArkOS:** La fila Z está atenuada en los otros 3 sistemas; el destino es SD2 o SD3 y necesita al menos 16GB libres.
+
 ### Instalación
-1. Descarga todas las partes: `volkyq4os-32gb.img.7z.001`,
-   `.002`, ... Todas en la misma carpeta.
-2. Extrae la primera parte (`.001`) con 7-Zip.
-   Obtienes `volkyq4os-32gb.img` (exactamente 32.000.000.000 bytes).
+1. Descarga las 7 partes de la v2.2:
+   `volkyq4os-sd1-32gb.img.zst.001` ... `.007`
+   (https://github.com/Volkybaba/VOLKYQ4OS/releases/tag/v2.2).
+   Todas en la misma carpeta.
+2. Abre la primera parte (`.001`) con 7-Zip (24.01 o posterior);
+   las partes se leen en orden. Obtienes
+   `volkyq4os-sd1-32gb.img` (exactamente 32.000.000.000 bytes).
+   Si 7-Zip no lo abre, usa la herramienta zstd:
+   https://github.com/meta/zstd/releases/tag/v1.6.0
 3. Escribe el `.img` en una tarjeta SD de al menos 32GB con Rufus o
    balenaEtcher. **Se borra todo el contenido de la tarjeta.**
 4. Al terminar, Windows pedirá formatear las particiones que no
@@ -307,8 +340,9 @@ Syberia no está incluido en la imagen; se publicó por separado en Volkyport.
    ocupar el resto de la tarjeta. No apagues ni reinicies hasta
    que termine. Para cambiar de sistema: Tools > VOLKYQ4OS.
 
-SHA256 (.img): `204db14485db624119cf98dd6dff0a45ff2f94ed8d5dc5798278e2822f78846c`
-Número de partes: 6
+Número de partes: 7 (.001-.006 de 1.992.294.400 bytes cada una,
+.007 de 877.993.712 bytes). La antigua v1 sigue en Releases,
+en la misma página.
 
 ### Notas
 - Solo para RG353P/V/M; RG353VS y RG353PS (1GB, solo Linux) no
@@ -342,12 +376,13 @@ Número de partes: 6
   y el espacio libre/total. Una tarjeta ausente se ve atenuada y no se
   puede seleccionar. La copia no empieza con menos de 2GB libres.
   Se guardan la copia más nueva y la anterior.
-- Imagen SD1: 32/64/128/256/512GB. La imagen se escribe en SD3; sin SD3
-  no se pueden seleccionar los tamaños. M = Montar USB, U = Desmontar USB,
-  F = Formatear, Z = Dividir en 7z. F y la selección de tamaño preguntan
-  primero SD o USB: SD = se escribe directamente en la tarjeta,
-  USB = exFAT + copia .img. El destino es solo la tarjeta/USB insertada;
-  SD1/SD2 nunca se tocan.
+- Imagen SD1: 32/64/128/256/512GB. M = Montar USB, U = Desmontar USB,
+  F = Formatear, Z = Crear imagen zstd (solo en dArkOS; atenuada en los
+  otros sistemas). Z pregunta la tarjeta de destino: SD2 o SD3, con al
+  menos 16GB libres. F y la selección de tamaño preguntan primero SD o
+  USB: SD = se escribe directamente en la tarjeta, USB = exFAT + copia
+  .img. El destino es solo la tarjeta/USB elegida o insertada;
+  SD1 nunca se toca.
 - Los programas están en SD1 y son los mismos en los 4 sistemas; Tools no
   cambia aunque cambie la tarjeta de ROMs.
 
@@ -407,11 +442,24 @@ Syberia não está incluído na imagem; foi publicado separadamente no Volkyport
 - **dArkOS SD3 Ports:** O desaparecimento da pasta Ports na inicialização com o SD3 inserido foi corrigido permanentemente; o conflito entre dois serviços de sincronização foi removido e uma única sincronização agora roda antes do ES.
 - **Botão B do Volky3DS:** B não fecha mais o programa na lista de jogos; na tela de seleção de cartão, B volta à lista de jogos e Start+Select sai. A correção foi aplicada nos 4 sistemas.
 
+### Português (Brasil) — Correções da v2.2
+
+- **Detecção de cartões SD2/SD3:** Os cartões são identificados pelo slot; um leitor de cartões vazio não conta mais como SD3 inserido.
+- **AmberELEC FAT32:** O AmberELEC agora inicia com um cartão FAT32 no slot SD2 em vez de desligar.
+- **Batocera:** A varredura dupla de cartões na inicialização e o LED de carga que não acendia foram corrigidos.
+- **Menu:** Os submenus agora dizem **Voltar** e retornam um menu por vez; o cursor nunca cai em linhas bloqueadas (apagadas).
+- **Criação de imagem Zstd só no dArkOS:** A linha Z fica apagada nos outros 3 sistemas; o destino é SD2 ou SD3 e precisa de pelo menos 16GB livres.
+
 ### Instalação
-1. Baixe todas as partes: `volkyq4os-32gb.img.7z.001`,
-   `.002`, ... Todas na mesma pasta.
-2. Extraia a primeira parte (`.001`) com o 7-Zip.
-   Você obtém `volkyq4os-32gb.img` (exatamente 32.000.000.000 bytes).
+1. Baixe as 7 partes da v2.2:
+   `volkyq4os-sd1-32gb.img.zst.001` ... `.007`
+   (https://github.com/Volkybaba/VOLKYQ4OS/releases/tag/v2.2).
+   Todas na mesma pasta.
+2. Abra a primeira parte (`.001`) com o 7-Zip (24.01 ou mais novo);
+   as partes são lidas em sequência. Você obtém
+   `volkyq4os-sd1-32gb.img` (exatamente 32.000.000.000 bytes).
+   Se o 7-Zip não abrir, use a ferramenta zstd:
+   https://github.com/meta/zstd/releases/tag/v1.6.0
 3. Grave o `.img` em um cartão SD de pelo menos 32GB com Rufus ou
    balenaEtcher. **Todo o conteúdo do cartão será apagado.**
 4. Ao terminar, o Windows pedirá para formatar as partições que não
@@ -424,8 +472,9 @@ Syberia não está incluído na imagem; foi publicado separadamente no Volkyport
    ocupar o resto do cartão. Não desligue nem reinicie até
    terminar. Para trocar de sistema: Tools > VOLKYQ4OS.
 
-SHA256 (.img): `204db14485db624119cf98dd6dff0a45ff2f94ed8d5dc5798278e2822f78846c`
-Número de partes: 6
+Número de partes: 7 (.001-.006 com 1.992.294.400 bytes cada,
+.007 com 877.993.712 bytes). A antiga v1 continua em Releases,
+na mesma página.
 
 ### Notas
 - Somente para RG353P/V/M; RG353VS e RG353PS (1GB, só Linux) não
@@ -459,12 +508,12 @@ Número de partes: 6
   livre/total. Cartão ausente aparece apagado e não pode ser selecionado.
   O backup não começa com menos de 2GB livres. São mantidos o backup mais
   novo e o anterior.
-- Imagem SD1: 32/64/128/256/512GB. A imagem é escrita no SD3; sem SD3 os
-  tamanhos não podem ser selecionados. M = Montar USB, U = Desmontar USB,
-  F = Formatar, Z = Dividir em 7z. F e a seleção de tamanho perguntam
-  primeiro SD ou USB: SD = escrito direto no cartão,
-  USB = exFAT + cópia .img. O destino é só o cartão/USB inserido;
-  SD1/SD2 nunca são tocados.
+- Imagem SD1: 32/64/128/256/512GB. M = Montar USB, U = Desmontar USB,
+  F = Formatar, Z = Criar imagem zstd (só no dArkOS; apagada nos outros
+  sistemas). Z pergunta o cartão de destino: SD2 ou SD3, com pelo menos
+  16GB livres. F e a seleção de tamanho perguntam primeiro SD ou USB:
+  SD = escrito direto no cartão, USB = exFAT + cópia .img.
+  O destino é só o cartão/USB escolhido ou inserido; o SD1 nunca é tocado.
 - Os programas ficam no SD1 e são os mesmos nos 4 sistemas; Tools não
   muda quando o cartão de ROMs muda.
 
@@ -523,11 +572,23 @@ Syberia 不包含在镜像中；它已单独发布在 Volkyport 中。
 - **dArkOS SD3 Ports：** 永久修复插入 SD3 时开机 Ports 文件夹消失的问题；消除了两个同步服务之间的冲突，现在只有一个同步在 ES 之前运行。
 - **Volky3DS B 键：** 在游戏列表中 B 不再关闭程序；在选卡画面 B 返回游戏列表，Start+Select 退出。该修复已应用于全部 4 个系统。
 
+### 中文 — v2.2 的修复
+
+- **SD2/SD3 卡识别：** 按卡槽识别卡；空读卡器不再被当作已插入 SD3。
+- **AmberELEC FAT32：** SD2 卡槽插入 FAT32 卡时，AmberELEC 现在能正常启动，不再关机。
+- **Batocera：** 修复了开机双重扫卡和充电 LED 不亮的问题。
+- **菜单：** 子菜单现在显示**返回**，逐级返回上一菜单；光标不会落到锁定（灰色）行上。
+- **Zstd 镜像制作仅在 dArkOS 中：** 其他 3 个系统中 Z 行是灰色的；目标可选 SD2 或 SD3，至少需要 16GB 空闲空间。
+
 ### 安装
-1. 下载全部 6 个分卷：`volkyq4os-32gb.img.7z.001`、`.002` 等，
+1. 下载 v2.2 的全部 7 个分卷：
+   `volkyq4os-sd1-32gb.img.zst.001` ... `.007`
+   （https://github.com/Volkybaba/VOLKYQ4OS/releases/tag/v2.2）。
    全部放在同一个文件夹里。
-2. 用 7-Zip 解压第一个分卷（`.001`）。
-   得到 `volkyq4os-32gb.img`（正好 32,000,000,000 字节）。
+2. 用 7-Zip（24.01 或更新版本）打开第一个分卷（`.001`），
+   分卷会依次读取。得到 `volkyq4os-sd1-32gb.img`
+   （正好 32,000,000,000 字节）。如果 7-Zip 打不开，
+   请使用 zstd 工具：https://github.com/meta/zstd/releases/tag/v1.6.0
 3. 用 Rufus 或 balenaEtcher 把 `.img` 写入至少 32GB 的 SD 卡。
    **卡上所有内容都会被清除。**
 4. 写入后，Windows 会反复提示格式化它不认识的分区。
@@ -538,8 +599,9 @@ Syberia 不包含在镜像中；它已单独发布在 Volkyport 中。
    EASYROMS 正在扩展，游戏空间会扩大到卡的剩余容量。
    完成前不要关机或重置。切换系统：Tools > VOLKYQ4OS。
 
-SHA256 (.img)：`204db14485db624119cf98dd6dff0a45ff2f94ed8d5dc5798278e2822f78846c`
-分卷数：6（各分卷大小与 SHA256 见上方表格）
+分卷数：7（.001-.006 各 1,992,294,400 字节，
+.007 为 877,993,712 字节）。旧版 v1 仍在同一页面的
+Releases 下。
 
 ### 说明
 - 仅支持 RG353P/V/M；RG353VS 和 RG353PS（1GB，仅 Linux）不支持。
@@ -565,10 +627,11 @@ SHA256 (.img)：`204db14485db624119cf98dd6dff0a45ff2f94ed8d5dc5798278e2822f78846
 - 备份：SD1/SD2/SD3 分开显示，显示上次备份和剩余/总空间。没有卡时
   显示为灰色，无法选择。剩余空间少于 2GB 时备份不会开始。
   保留最新和上一次备份。
-- SD1 镜像：32/64/128/256/512GB。镜像写入 SD3；没有 SD3 时无法选择
-  大小。M = 挂载 USB，U = 卸载 USB，F = 格式化，Z = 7z 分卷。
+- SD1 镜像：32/64/128/256/512GB。M = 挂载 USB，U = 卸载 USB，
+  F = 格式化，Z = 制作 zstd 镜像（仅在 dArkOS 中；其他系统中为灰色）。
+  Z 会询问目标卡：SD2 或 SD3，至少需要 16GB 空闲空间。
   F 和大小选择会先问 SD 还是 USB：SD = 直接写入卡，
-  USB = exFAT + .img 副本。目标只是插入的卡/USB，绝不触碰 SD1/SD2。
+  USB = exFAT + .img 副本。目标只是所选/插入的卡/USB，绝不触碰 SD1。
 - 程序在 SD1 上，4 个系统中相同；更换 ROM 卡时 Tools 不变。
 
 ### Volky3DS
@@ -625,13 +688,24 @@ Syberiaはイメージに含まれていません。Volkyportで別途公開さ�
 - **dArkOS SD3 Ports：** SD3挿入時に起動時にPortsフォルダが消える問題を恒久修正しました。2つの同期サービスの競合をなくし、ESの前に単一の同期が実行されます。
 - **Volky3DS Bボタン：** ゲームリストでBを押してもプログラムが閉じなくなりました。カード選択画面ではBでゲームリストに戻り、Start+Selectで終了します。修正は4つのOSすべてに適用されています。
 
+### 日本語 — v2.2の修正点
+
+- **SD2/SD3カード認識：** カードはスロットで識別されます。空のカードリーダーはSD3挿入として扱われなくなりました。
+- **AmberELEC FAT32：** SD2スロットにFAT32カードが入っていても、AmberELECはシャットダウンせず起動するようになりました。
+- **Batocera：** 起動時のカード二重スキャンと、充電LEDが点かない問題を修正しました。
+- **メニュー：** サブメニューは**戻る**と表示され、1つずつ前のメニューに戻ります。カーソルはロックされた（薄い）行には止まりません。
+- **Zstdイメージ作成はdArkOSのみ：** 他の3システムではZ行が薄く表示されます。対象はSD2またはSD3で、16GB以上の空きが必要です。
+
 ### インストール
-1. 全6パートをダウンロードします：
-   `volkyq4os-32gb.img.7z.001`、`.002` など。
+1. v2.2 の全7パートをダウンロードします：
+   `volkyq4os-sd1-32gb.img.zst.001` ... `.007`
+   （https://github.com/Volkybaba/VOLKYQ4OS/releases/tag/v2.2）。
    すべて同じフォルダーに置いてください。
-2. 最初のパート（`.001`）を 7-Zip で展開します。
-   `volkyq4os-32gb.img`（ちょうど 32,000,000,000 バイト）が
-   得られます。
+2. 最初のパート（`.001`）を 7-Zip（24.01 以降）で開きます。
+   パートは順番に読み込まれます。
+   `volkyq4os-sd1-32gb.img`（ちょうど 32,000,000,000 バイト）が
+   得られます。7-Zip で開けない場合は zstd ツールを使ってください：
+   https://github.com/meta/zstd/releases/tag/v1.6.0
 3. Rufus または balenaEtcher で `.img` を 32GB 以上の SD カードに
    書き込みます。**カードの内容はすべて消去されます。**
 4. 書き込み後、Windows は認識できないパーティションの
@@ -645,8 +719,9 @@ Syberiaはイメージに含まれていません。Volkyportで別途公開さ�
    切ったりリセットしたりしないでください。
    システムの切り替え：Tools > VOLKYQ4OS。
 
-SHA256 (.img)：`204db14485db624119cf98dd6dff0a45ff2f94ed8d5dc5798278e2822f78846c`
-パート数：6（各パートのサイズと SHA256 は上の表を参照）
+パート数：7（.001-.006 は各 1,992,294,400 バイト、
+.007 は 877,993,712 バイト）。旧 v1 は同じページの
+Releases に残っています。
 
 ### 注意
 - RG353P/V/M 専用です。RG353VS と RG353PS（1GB、Linux のみ）は
@@ -678,12 +753,13 @@ SHA256 (.img)：`204db14485db624119cf98dd6dff0a45ff2f94ed8d5dc5798278e2822f78846
   容量を表示します。カードがない場合は薄く表示され選択できません。
   空きが2GB未満だとバックアップは始まりません。
   最新とその前のバックアップが保持されます。
-- SD1イメージ：32/64/128/256/512GB。イメージはSD3に書き込まれます。
-  SD3がないとサイズは選択できません。M = USBマウント、
-  U = USBアンマウント、F = フォーマット、Z = 7z分割。
+- SD1イメージ：32/64/128/256/512GB。M = USBマウント、
+  U = USBアンマウント、F = フォーマット、
+  Z = zstdイメージ作成（dArkOSのみ。他のシステムでは薄く表示）。
+  Zでは対象カードを聞きます：SD2またはSD3、16GB以上の空きが必要です。
   Fとサイズ選択ではまずSDかUSBかを聞きます：
   SD = カードに直接書き込み、USB = exFAT + .imgコピー。
-  対象は挿入されたカード/USBだけで、SD1/SD2には触れません。
+  対象は選択/挿入されたカード/USBだけで、SD1には触れません。
 - プログラムはSD1にあり、4システムとも同じです。ROMカードを替えても
   Toolsは変わりません。
 
@@ -743,12 +819,24 @@ Syberia는 이미지에 포함되어 있지 않으며, Volkyport에 별도로 �
 - **dArkOS SD3 Ports:** SD3가 꽂혀 있을 때 부팅 시 Ports 폴더가 사라지는 문제를 영구 수정했습니다. 두 동기화 서비스의 충돌을 제거했고, 이제 하나의 동기화가 ES 전에 실행됩니다.
 - **Volky3DS B 버튼:** 게임 목록에서 B를 눌러도 프로그램이 닫히지 않습니다. 카드 선택 화면에서는 B가 게임 목록으로 돌아가고, Start+Select로 종료합니다. 수정은 4개 OS 모두에 적용되었습니다.
 
+### 한국어 — v2.2 수정 사항
+
+- **SD2/SD3 카드 인식:** 카드는 슬롯으로 식별됩니다. 빈 카드 리더기는 더 이상 SD3가 꽂힌 것으로 취급되지 않습니다.
+- **AmberELEC FAT32:** SD2 슬롯에 FAT32 카드가 있어도 AmberELEC가 종료되지 않고 부팅됩니다.
+- **Batocera:** 부팅 시 카드 이중 스캔과 충전 LED가 켜지지 않는 문제를 수정했습니다.
+- **메뉴:** 하위 메뉴는 **뒤로**로 표시되며 한 단계씩 이전 메뉴로 돌아갑니다. 커서는 잠긴(흐린) 행에 가지 않습니다.
+- **Zstd 이미지 만들기는 dArkOS에서만:** 다른 3개 시스템에서는 Z 행이 흐리게 표시됩니다. 대상은 SD2 또는 SD3이며 최소 16GB 여유가 필요합니다.
+
 ### 설치
-1. 6개 파트를 모두 다운로드하세요:
-   `volkyq4os-32gb.img.7z.001`, `.002` 등.
+1. v2.2 파트 7개를 모두 다운로드하세요:
+   `volkyq4os-sd1-32gb.img.zst.001` ... `.007`
+   (https://github.com/Volkybaba/VOLKYQ4OS/releases/tag/v2.2).
    모두 같은 폴더에 있어야 합니다.
-2. 첫 번째 파트(`.001`)를 7-Zip으로 압축 해제하세요.
-   `volkyq4os-32gb.img`(정확히 32,000,000,000바이트)가 나옵니다.
+2. 첫 번째 파트(`.001`)를 7-Zip(24.01 이상)으로 여세요.
+   파트가 순서대로 읽힙니다. `volkyq4os-sd1-32gb.img`
+   (정확히 32,000,000,000바이트)가 나옵니다.
+   7-Zip으로 열리지 않으면 zstd 도구를 사용하세요:
+   https://github.com/meta/zstd/releases/tag/v1.6.0
 3. Rufus나 balenaEtcher로 `.img`를 32GB 이상 SD 카드에 쓰세요.
    **카드의 모든 내용이 지워집니다.**
 4. 쓴 뒤 Windows가 인식하지 못하는 파티션을 포맷하라고 반복해서
@@ -760,8 +848,9 @@ Syberia는 이미지에 포함되어 있지 않으며, Volkyport에 별도로 �
    뜨고 게임 공간이 카드의 나머지 전체로 늘어납니다. 끝날 때까지
    전원을 끄거나 리셋하지 마세요. 시스템 전환: Tools > VOLKYQ4OS.
 
-SHA256 (.img): `204db14485db624119cf98dd6dff0a45ff2f94ed8d5dc5798278e2822f78846c`
-파트 수: 6 (각 파트 크기와 SHA256은 위 표 참조)
+파트 수: 7 (.001-.006 각 1,992,294,400바이트,
+.007 877,993,712바이트). 구 v1은 같은 페이지의
+Releases에 남아 있습니다.
 
 ### 참고
 - RG353P/V/M 전용입니다. RG353VS와 RG353PS(1GB, Linux 전용)는
@@ -792,11 +881,12 @@ SHA256 (.img): `204db14485db624119cf98dd6dff0a45ff2f94ed8d5dc5798278e2822f78846c
 - 백업: SD1/SD2/SD3를 따로, 마지막 백업과 여유/전체 공간을 보여줍니다.
   카드가 없으면 흐리게 표시되고 선택할 수 없습니다. 여유가 2GB보다
   적으면 백업이 시작되지 않습니다. 최신 백업과 그 전 백업이 보관됩니다.
-- SD1 이미지: 32/64/128/256/512GB. 이미지는 SD3에 쓰입니다. SD3가
-  없으면 크기를 선택할 수 없습니다. M = USB 연결, U = USB 해제,
-  F = 포맷, Z = 7z 분할. F와 크기 선택은 먼저 SD인지 USB인지 묻습니다:
+- SD1 이미지: 32/64/128/256/512GB. M = USB 연결, U = USB 해제,
+  F = 포맷, Z = zstd 이미지 만들기(dArkOS에서만. 다른 시스템에서는
+  흐리게 표시). Z는 대상 카드를 묻습니다: SD2 또는 SD3, 최소 16GB
+  여유가 필요합니다. F와 크기 선택은 먼저 SD인지 USB인지 묻습니다:
   SD = 카드에 직접 쓰기, USB = exFAT + .img 복사.
-  대상은 꽂힌 카드/USB뿐이며 SD1/SD2는 건드리지 않습니다.
+  대상은 선택한/꽂힌 카드/USB뿐이며 SD1은 건드리지 않습니다.
 - 프로그램은 SD1에 있고 4개 시스템에서 같습니다. ROM 카드를 바꿔도
   Tools는 바뀌지 않습니다.
 
